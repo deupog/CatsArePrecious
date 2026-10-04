@@ -8,23 +8,40 @@ class_name LocalMPController
 @export var assignmentMode:bool=false
 
 
+func _enter_tree() -> void:
+	Input.joy_connection_changed.connect(on_device_disconnect);
+	
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not (
 		event is InputEventJoypadButton
 		or event is InputEventJoypadMotion
+		or event is InputEventKey
+		or event is InputEventMouseMotion
+		or event is InputEventMouseButton
 	):
-		if(event.is_action_pressed("ui_accept")):
-			assignmentMode=true;
-		elif (event.is_action_pressed("ui_right")):
-			assignedPlayer+=1;
-		elif(event.is_action_pressed("ui_down")):
-			assignedPlayer=-1;
-		
 		return
-
+		
 	if assignmentMode:
 		handleAssignmentMode(event)
 		return 
+		
+	if(event is InputEventKey and event.is_pressed()):
+		if(event.keycode==KEY_RIGHT):
+			assignedPlayer+=1;
+			return
+		if(event.keycode==KEY_DOWN):
+			assignedPlayer=-1;
+			return
+		if(event.keycode==KEY_UP):
+			assignmentMode=true;
+			return
+	
+	
+		
+
+	
 
 	var index := playerDevices.find(event.device)
 
@@ -36,8 +53,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func on_device_disconnect(device:int,connected:bool) ->void:
+	var deviceIndex:=playerDevices.find(device);
+	if(device!=-1 and connected==false):
+		playerControllers[deviceIndex].on_device_disconnect();
+		playerDevices[deviceIndex]=-1;
+		print("Device of player %d disconnected"%deviceIndex);
+	
+
+
 func handleAssignmentMode(event: InputEvent) -> void:
-	if not (event is InputEventJoypadButton):
+	if not (event is InputEventJoypadButton or event is InputEventKey or event is InputEventMouseButton):
 		return
 
 	if not event.pressed:

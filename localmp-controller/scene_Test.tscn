@@ -1,11 +1,11 @@
-[gd_scene format=3 uid="uid://b812whfo2mwwh"]
+[gd_scene format=3 uid="uid://4wbbak0tdmgi"]
 
 [ext_resource type="Script" uid="uid://veqbfavvvdkd" path="res://localmp-controller/LocalMPController.gd" id="1_pr8e5"]
 [ext_resource type="Script" uid="uid://cxd33dic5t02c" path="res://localmp-controller/Test_CharacterController.gd" id="2_pr8e5"]
 [ext_resource type="Texture2D" uid="uid://cw1xdgdu4ftrv" path="res://sprites/blue_cat.png" id="3_ljdgr"]
 [ext_resource type="Texture2D" uid="uid://c43wa52hgceis" path="res://sprites/green_cat.png" id="4_4e1fi"]
 
-[node name="scene_Root" type="Node2D" unique_id=1151742703 node_paths=PackedStringArray("playerControllers")]
+[node name="scene_Root2" type="Node2D" unique_id=1151742703 node_paths=PackedStringArray("playerControllers")]
 script = ExtResource("1_pr8e5")
 playerControllers = [NodePath("BasicChar_1/Test_CharacterController"), NodePath("BasicChar_2/Test_CharacterController"), null, null]
 
@@ -23,7 +23,7 @@ character = NodePath("..")
 metadata/_custom_type_script = "uid://cxd33dic5t02c"
 
 [node name="BasicChar_2" type="Node2D" parent="." unique_id=610978381]
-position = Vector2(113, 364)
+position = Vector2(483, 224)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("2_pr8e5")
 

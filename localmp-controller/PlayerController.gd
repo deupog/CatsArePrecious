@@ -22,6 +22,17 @@ func receiveInput(event:InputEvent):
 				joyStickR.x=event.axis_value;
 			JoyAxis.JOY_AXIS_RIGHT_Y:
 				joyStickR.y=event.axis_value;
+	
+	if(event is InputEventKey):
+		joyStickL.x=(event.get_action_strength("mv_right",true)-event.get_action_strength("mv_left",true))
+	
+	
+	joyStickL=joyStickL.normalized()
+	joyStickR=joyStickR.normalized()
+
+func on_device_disconnect()->void:
+	joyStickL=Vector2.ZERO
+	joyStickR=Vector2.ZERO
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
