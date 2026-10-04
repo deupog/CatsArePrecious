@@ -70,7 +70,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"jump_end",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -214,4 +214,5 @@ animation = &"idle"
 shape = SubResource("CapsuleShape2D_qk853")
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1631746971]
+enabled = false
 drag_horizontal_enabled = true
