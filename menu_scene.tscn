@@ -215,7 +215,6 @@ animation = &"idle"
 shape = SubResource("CapsuleShape2D_qk853")
 
 [node name="MultiTargetCamera2D" type="Camera2D" parent="." unique_id=1972746041 node_paths=PackedStringArray("targets")]
-enabled = false
 script = ExtResource("8_y4h4p")
 targets = [NodePath("../YellowCat"), NodePath("../RedCat"), NodePath("../GreenCat"), NodePath("../BlueCat")]
 metadata/_custom_type_script = "uid://bbbcf375523rg"

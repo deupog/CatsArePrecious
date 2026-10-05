@@ -4,8 +4,10 @@ class_name MultiTargetCamera2D
 @export var targets: Array[Node2D] = []
 
 @export_group("Motion & Zoom")
-@export var move_speed: float = 50.0
-@export var zoom_speed: float = 5.0
+## Decay rate for movement smoothing (higher = snappier)
+@export var move_speed: float = 64.0
+## Decay rate for zoom smoothing (higher = snappier)
+@export var zoom_speed: float = 32.0
 @export var margin: Vector2 = Vector2(120.0, 120.0)
 
 ## Default zoom level when targets are close together (e.g. 1.0 = normal scale)
@@ -13,42 +15,50 @@ class_name MultiTargetCamera2D
 ## Minimum zoom factor (maximum zoom-out distance)
 @export var min_zoom_limit: float = 0.25
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
 func _process(delta: float) -> void:
-	# Filter out any null, freed, or disabled targets
-	var active_targets = targets.filter(func(t): return is_instance_valid(t) and t.is_inside_tree())
-	if active_targets.is_empty():
+	# Single-pass centroid & bounding box calculation (avoids array allocations)
+	var first := true
+	var center := Vector2.ZERO
+	var bbox := Rect2()
+	var count := 0
+
+	for t in targets:
+		if not is_instance_valid(t) or not t.is_inside_tree():
+			continue
+
+		var pos := t.global_position
+		center += pos
+		count += 1
+
+		if first:
+			bbox = Rect2(pos, Vector2.ZERO)
+			first = false
+		else:
+			bbox = bbox.expand(pos)
+
+	if count == 0:
 		return
 
-	# 1. Calculate the center position
-	var center := Vector2.ZERO
-	for t in active_targets:
-		center += t.global_position
-	center /= float(active_targets.size())
+	center /= float(count)
 
-	global_position = global_position.lerp(center, move_speed * delta)
+	# 1. Smooth Position (Frame-rate independent exponential decay)
+	var move_weight: float = 1.0 - exp(-move_speed * delta)
+	global_position = global_position.lerp(center, move_weight)
 
-	# 2. Calculate the bounding rectangle containing all targets
-	var bbox := Rect2(active_targets[0].global_position, Vector2.ZERO)
-	for t in active_targets:
-		bbox = bbox.expand(t.global_position)
-
-	# Add screen margins so targets don't clip against the viewport edge
+	# 2. Calculate Zoom with safe margins
 	bbox = bbox.grow_individual(margin.x, margin.y, margin.x, margin.y)
 
-	# 3. Calculate required zoom to fit the bounding box
+	# Prevent division by zero if margin is zero and targets overlap
+	var safe_bbox_size := Vector2(maxf(bbox.size.x, 1.0), maxf(bbox.size.y, 1.0))
 	var viewport_size := get_viewport_rect().size
-	var zoom_factor_x: float = viewport_size.x / bbox.size.x
-	var zoom_factor_y: float = viewport_size.y / bbox.size.y
+
+	var zoom_factor_x: float = viewport_size.x / safe_bbox_size.x
+	var zoom_factor_y: float = viewport_size.y / safe_bbox_size.y
 	var target_zoom_factor: float = minf(zoom_factor_x, zoom_factor_y)
 
-	# Clamp so the camera doesn't zoom in past default_zoom,
-	# but expands (zooms out) down to min_zoom_limit as targets separate
 	var clamped_zoom: float = clampf(target_zoom_factor, min_zoom_limit, default_zoom)
 	var target_zoom := Vector2(clamped_zoom, clamped_zoom)
 
-	zoom = zoom.lerp(target_zoom, zoom_speed * delta)
+	# 3. Smooth Zoom
+	var zoom_weight: float = 1.0 - exp(-zoom_speed * delta)
+	zoom = zoom.lerp(target_zoom, zoom_weight)

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var max_speed: float = 80.0
+@export var max_speed: float = 120.0
 @export var jump_velocity: float = -400.0
 @export var use_double_jump: bool = true
 
@@ -26,6 +26,11 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		if not is_on_floor():
 			double_jump = true
+			
+	if Input.is_action_just_pressed("ui_down") and is_on_floor():
+		set_collision_mask_value(1, false)
+		await get_tree().create_timer(0.1).timeout
+		set_collision_mask_value(1, true)
 
 	# 3. Handle Horizontal Movement
 	var direction = Input.get_axis("ui_left", "ui_right")
