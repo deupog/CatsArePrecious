@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bbbcf375523rg" path="res://scripts/MultiPointCamera.gd" id="8_y4h4p"]
 [ext_resource type="Script" uid="uid://df07bv2xnkhl7" path="res://localmp-controller/PlayerController.gd" id="9_iel11"]
 [ext_resource type="Texture2D" uid="uid://ch8kisk1ayvo4" path="res://icon.svg" id="11_lx628"]
+[ext_resource type="Script" uid="uid://ui1xrnsrgvff" path="res://scripts/InteractionPoint.gd" id="12_vc13i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qk853"]
 font_size = 24
@@ -213,7 +214,7 @@ text = "CATS ARE PRECIOUS"
 label_settings = SubResource("LabelSettings_qk853")
 uppercase = true
 
-[node name="YellowCat" type="CharacterBody2D" parent="." unique_id=1260936630 node_paths=PackedStringArray("playerController")]
+[node name="YellowCat" type="CharacterBody2D" parent="." unique_id=1260936630 node_paths=PackedStringArray("playerController") groups=["player", "zone_listener_1"]]
 position = Vector2(24, 308)
 script = ExtResource("6_ibaye")
 playerController = NodePath("PlayerController_1")
@@ -231,7 +232,7 @@ shape = SubResource("CapsuleShape2D_qk853")
 script = ExtResource("9_iel11")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
-[node name="YellowCat2" type="CharacterBody2D" parent="." unique_id=1583272315 node_paths=PackedStringArray("playerController")]
+[node name="YellowCat2" type="CharacterBody2D" parent="." unique_id=1583272315 node_paths=PackedStringArray("playerController") groups=["player", "zone_listener_1"]]
 position = Vector2(54, 180)
 script = ExtResource("6_ibaye")
 playerController = NodePath("PlayerController_2")
@@ -249,7 +250,7 @@ shape = SubResource("CapsuleShape2D_qk853")
 script = ExtResource("9_iel11")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
-[node name="YellowCat3" type="CharacterBody2D" parent="." unique_id=33944479 node_paths=PackedStringArray("playerController")]
+[node name="YellowCat3" type="CharacterBody2D" parent="." unique_id=33944479 node_paths=PackedStringArray("playerController") groups=["player", "zone_listener_1"]]
 position = Vector2(152, 180)
 script = ExtResource("6_ibaye")
 playerController = NodePath("PlayerController_3")
@@ -281,4 +282,19 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("11_lx628")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1675026112]
+shape = SubResource("RectangleShape2D_qk853")
+
+[node name="BroadcastZone2D" type="Area2D" parent="." unique_id=1900926325]
+position = Vector2(40, 184)
+script = ExtResource("12_vc13i")
+listener_group = "zone_listener_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="Sprite2D" type="Sprite2D" parent="BroadcastZone2D" unique_id=322648420]
+modulate = Color(1, 0.49411765, 0, 1)
+self_modulate = Color(0.9870903, 0.4546796, 0.7005993, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("11_lx628")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BroadcastZone2D" unique_id=508730763]
 shape = SubResource("RectangleShape2D_qk853")
