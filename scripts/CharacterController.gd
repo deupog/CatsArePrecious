@@ -23,6 +23,11 @@ func _process(_delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	
+	if((inside_zones.find_key(true)!=null)and playerController.button3Pressed):
+		reverse_gravity=!reverse_gravity
+	
+	
 	# 1. Apply gravity when airborne
 	velocity += (-get_gravity() * delta) if reverse_gravity else get_gravity() * delta
 
