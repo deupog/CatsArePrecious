@@ -28,13 +28,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return 
 		
 	if(event is InputEventKey and event.is_pressed()):
-		if(event.keycode==KEY_RIGHT):
+		if(event.keycode==KEY_3):
 			assignedPlayer+=1;
 			return
-		if(event.keycode==KEY_DOWN):
+		if(event.keycode==KEY_2):
 			assignedPlayer=-1;
 			return
-		if(event.keycode==KEY_UP):
+		if(event.keycode==KEY_1):
 			assignmentMode=true;
 			return
 	

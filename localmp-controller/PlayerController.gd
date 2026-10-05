@@ -27,9 +27,9 @@ func receiveInput(event:InputEvent):
 	
 	
 	
-	if(event.is_action_pressed("ui_right",true,true)):
+	if(event.is_action_pressed("ui_right",false,true)):
 		joyStickL.x=1.0
-	if(event.is_action_pressed("ui_left",true,true)):
+	if(event.is_action_pressed("ui_left",false,true)):
 		joyStickL.x=-1.0
 	if(event.is_action_released("ui_right",true) or event.is_action_released("ui_left",true)):
 		joyStickL.x=0.0
