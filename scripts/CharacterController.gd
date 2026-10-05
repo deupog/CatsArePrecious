@@ -3,9 +3,11 @@ extends CharacterBody2D
 @export var max_speed: float = 120.0
 @export var jump_velocity: float = -400.0
 @export var use_double_jump: bool = true
+@export var push_force: float = 40.0
+@export var reverse_gravity: bool = false
 
 
-@export var  playerController:PlayerController
+@export var  playerController: PlayerController
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite
 
@@ -22,7 +24,7 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	# 1. Apply gravity when airborne
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += (-get_gravity() * delta) if reverse_gravity else get_gravity() * delta
 
 	# 2. Handle Jump (discrete impulse on floor)
 	if playerController.button1Pressed and (is_on_floor() or (use_double_jump and not double_jump)):
@@ -68,3 +70,16 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.position = Vector2(-sign(velocity.x) * abs(animated_sprite.position.x), animated_sprite.position.y)
 
 	move_and_slide()
+	
+	# 5. Push RigidBody2D objects
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		if collider is RigidBody2D:
+			# Push in the direction the character collided against the body
+			# -collision.get_normal() points directly into the object
+			var push_direction = -collision.get_normal()
+			
+			# Apply impulse at the point of contact
+			collider.apply_impulse(push_direction * push_force, collision.get_position() - collider.global_position)
+	
