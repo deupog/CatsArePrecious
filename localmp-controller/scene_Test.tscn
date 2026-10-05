@@ -1,36 +1,163 @@
-[gd_scene format=3 uid="uid://4wbbak0tdmgi"]
+[gd_scene format=4 uid="uid://4wbbak0tdmgi"]
 
 [ext_resource type="Script" uid="uid://veqbfavvvdkd" path="res://localmp-controller/LocalMPController.gd" id="1_pr8e5"]
-[ext_resource type="Script" uid="uid://cxd33dic5t02c" path="res://localmp-controller/Test_CharacterController.gd" id="2_pr8e5"]
-[ext_resource type="Texture2D" uid="uid://cw1xdgdu4ftrv" path="res://sprites/blue_cat.png" id="3_ljdgr"]
-[ext_resource type="Texture2D" uid="uid://c43wa52hgceis" path="res://sprites/green_cat.png" id="4_4e1fi"]
+[ext_resource type="TileSet" uid="uid://bbai4i2lr0bx3" path="res://tileset.tres" id="2_4e1fi"]
+[ext_resource type="Script" uid="uid://1c4wggmxpurp" path="res://scripts/CharacterController.gd" id="3_0bf4c"]
+[ext_resource type="Texture2D" uid="uid://dn6ttpcixx6pe" path="res://sprites/yellow_cat.png" id="3_xb5c5"]
+[ext_resource type="Script" uid="uid://df07bv2xnkhl7" path="res://localmp-controller/PlayerController.gd" id="4_0bf4c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnsb0"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibaye"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_en4t2"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(0, 96, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vc13i"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(64, 96, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6ocn"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbs2q"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4h4p"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(128, 96, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hew1e"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(192, 96, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iel11"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx628"]
+atlas = ExtResource("3_xb5c5")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hiumr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnsb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibaye")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_en4t2")
+}],
+"loop": 0,
+"name": &"jump_end",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_en4t2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vc13i")
+}],
+"loop": 0,
+"name": &"jump_fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6ocn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbs2q")
+}],
+"loop": 0,
+"name": &"jump_start",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4h4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hew1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iel11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lx628")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wdelh"]
+radius = 5.0
+height = 24.0
 
 [node name="scene_Root2" type="Node2D" unique_id=1151742703 node_paths=PackedStringArray("playerControllers")]
 script = ExtResource("1_pr8e5")
-playerControllers = [NodePath("BasicChar_1/Test_CharacterController"), NodePath("BasicChar_2/Test_CharacterController"), null, null]
+playerControllers = [NodePath("CharacterBody2D/PlayerController"), NodePath("CharacterBody2D2/PlayerController"), null, null]
+playerDevices = Array[int]([0, 16, -1, -1])
 
-[node name="BasicChar_1" type="Node2D" parent="." unique_id=1990609598]
-position = Vector2(124, 113)
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1834958133]
+tile_map_data = PackedByteArray("AAAAAAoAAQAAAAUAAAABAAoAAQAAAAUAAAACAAoAAQAGAAQAAQAAAAsAAQAFAAQAAAABAAsAAQAFAAQAAAD//woAAQAGAAQAAAD//wsAAQAAAAUAAgACAAsAAQAAAAUAAwD//wwAAQAGAAQAAwACAAwAAQAGAAQAAgAAAAwAAQAAAAUAAQABAAwAAQAAAAUAAQABAAkAAQAEAAQAAQABAAgAAQAEAAQAAQABAAcAAQAEAAQAAQABAAYAAQADAAQAAAACAAYAAQAEAAQAAAADAAYAAQAEAAQAAAAEAAYAAQAEAAQAAAAFAAYAAQADAAQAAQAFAAcAAQAEAAQABAAFAAgAAQAEAAQABAAFAAkAAQAEAAQABAAFAAoAAQAEAAQABAAFAAsAAQAEAAQABAAFAAwAAQAEAAQABAACAAcAAQAHAAMAAAADAAcAAQAHAAMAAAAEAAcAAQAHAAMAAAAEAAgAAQAHAAMAAAADAAgAAQAHAAMAAAACAAgAAQAHAAMAAAACAAkAAQAHAAMAAAADAAkAAQAHAAMAAAAEAAkAAQAHAAMAAAAEAAoAAQAHAAMAAAADAAoAAQAHAAMAAAADAAsAAQAHAAMAAAAEAAsAAQAHAAMAAAAEAAwAAQAHAAMAAAADAAwAAQAHAAMAAAACAAEAAQABAAAAAAAAAAAAAQADAAAAAAAAAAEAAQADAAAAAAABAAEAAQADAAAAAAABAAAAAQADAAAAAAABAAIAAQADAAAAAAABAAMAAQADAAAAAAAAAAMAAQADAAAAAAAAAAIAAQADAAAAAAAAAAQAAQADAAAAAAAAAAUAAQADAAAAAAAAAAYAAQACAAAAAAAAAAcAAQADAAAAAAAAAAgAAQADAAAAAAAAAAkAAQADAAAAAAABAAQAAQADAAAAAAABAAUAAQADAAAAAAACAAQAAQADAAAAAAADAAMAAQADAAAAAAACAAMAAQACAAAAAAACAAIAAQADAAAAAAACAAUAAQADAAAAAAADAAUAAQADAAAAAAAEAAUAAQADAAAAAAAFAAUAAQADAAAAAAAGAAUAAQADAAAAAAAGAAYAAQACAAAAAAAGAAcAAQADAAAAAAAGAAQAAQADAAAAAAAFAAQAAQADAAAAAAAEAAQAAQADAAAAAAADAAQAAQADAAAAAAAEAAMAAQADAAAAAAAFAAMAAQADAAAAAAAFAAIAAQADAAAAAAAGAAIAAQADAAAAAAADAAIAAQADAAAAAAADAAEAAQADAAAAAAADAAAAAQADAAAAAAACAAAAAQADAAAAAAAEAAAAAQADAAAAAAAFAAAAAQADAAAAAAAGAAAAAQADAAAAAAAHAAAAAQADAAAAAAAIAAAAAQADAAAAAAAFAAEAAQADAAAAAAAGAAEAAQAAAAAAAAAEAAEAAQADAAAAAAAEAAIAAQADAAAAAAAHAAEAAQADAAAAAAAIAAEAAQADAAAAAAAJAAIAAQADAAAAAAAKAAIAAQADAAAAAAALAAIAAQADAAAAAAAKAAMAAQADAAAAAAAJAAMAAQADAAAAAAAIAAMAAQADAAAAAAAHAAMAAQACAAAAAAAGAAMAAQAAAAAAAAALAAMAAQADAAAAAAAHAAQAAQADAAAAAAAJAAAAAQADAAAAAAAKAAAAAQADAAAAAAALAAAAAQADAAAAAAAMAAAAAQADAAAAAAANAAAAAQADAAAAAAAOAAAAAQADAAAAAAAPAAAAAQADAAAAAAATAAAAAQADAAAAAAASAAAAAQADAAAAAAARAAAAAQADAAAAAAAQAAAAAQADAAAAAAASAAEAAQADAAAAAAATAAEAAQADAAAAAAAUAAAAAQADAAAAAAAUAAEAAQADAAAAAAATAAIAAQADAAAAAAAUAAIAAQADAAAAAAASAAIAAQAAAAAAAAARAAIAAQADAAAAAAAQAAIAAQABAAAAAAAPAAIAAQADAAAAAAAOAAIAAQADAAAAAAAOAAEAAQADAAAAAAANAAEAAQADAAAAAAAMAAEAAQADAAAAAAALAAEAAQADAAAAAAAKAAEAAQADAAAAAAAJAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQADAAAAAAAMAAIAAQAAAAAAAAANAAIAAQADAAAAAAAPAAEAAQADAAAAAAAQAAEAAQADAAAAAAARAAEAAQACAAAAAAD//wAAAQADAAAAAAD//wEAAQADAAAAAAD//wIAAQADAAAAAAD//wMAAQAAAAAAAAD//wcAAQADAAAAAAD//wgAAQADAAAAAAD//wYAAQADAAAAAAD//wUAAQADAAAAAAD//wQAAQADAAAAAAD//wkAAQADAAAAAAAGAAwAAQADAAAAAAAHAAwAAQADAAAAAAAIAAwAAQADAAAAAAAJAAwAAQADAAAAAAAKAAwAAQADAAAAAAALAAwAAQADAAAAAAAMAAwAAQADAAAAAAANAAwAAQADAAAAAAAOAAwAAQADAAAAAAAPAAwAAQADAAAAAAAQAAwAAQADAAAAAAAUAAMAAQADAAAAAAAUAAQAAQADAAAAAAAUAAUAAQADAAAAAAATAAUAAQADAAAAAAATAAYAAQADAAAAAAATAAcAAQADAAAAAAATAAgAAQADAAAAAAATAAkAAQADAAAAAAATAAoAAQADAAAAAAAUAAoAAQADAAAAAAAUAAsAAQADAAAAAAAUAAwAAQADAAAAAAATAAwAAQADAAAAAAASAAwAAQADAAAAAAARAAwAAQADAAAAAAASAAsAAQAAAAAAAAATAAsAAQADAAAAAAAUAAkAAQADAAAAAAAUAAgAAQADAAAAAAAUAAcAAQADAAAAAAAUAAYAAQADAAAAAAASAAgAAQADAAAAAAASAAkAAQADAAAAAAARAAoAAQADAAAAAAARAAsAAQADAAAAAAAQAAsAAQADAAAAAAAPAAsAAQADAAAAAAAOAAsAAQADAAAAAAANAAsAAQADAAAAAAAMAAsAAQADAAAAAAALAAsAAQADAAAAAAAKAAsAAQADAAAAAAAJAAsAAQACAAAAAAAIAAsAAQADAAAAAAAHAAsAAQAAAAAAAAAGAAsAAQADAAAAAAAGAAoAAQADAAAAAAAGAAkAAQADAAAAAAAGAAgAAQADAAAAAAAHAAkAAQADAAAAAAAHAAoAAQADAAAAAAAIAAoAAQADAAAAAAAIAAkAAQADAAAAAAAIAAgAAQADAAAAAAAIAAcAAQADAAAAAAAIAAYAAQADAAAAAAAIAAUAAQADAAAAAAAIAAQAAQADAAAAAAAHAAUAAQADAAAAAAAHAAYAAQADAAAAAAAHAAcAAQADAAAAAAAHAAgAAQADAAAAAAAJAAYAAQADAAAAAAAJAAUAAQADAAAAAAAJAAQAAQADAAAAAAAJAAcAAQADAAAAAAAJAAgAAQADAAAAAAAJAAkAAQADAAAAAAAJAAoAAQADAAAAAAAKAAQAAQADAAAAAAAKAAUAAQADAAAAAAAKAAYAAQACAAAAAAAKAAcAAQADAAAAAAAKAAgAAQACAAAAAAAKAAkAAQADAAAAAAAKAAoAAQADAAAAAAALAAYAAQADAAAAAAALAAUAAQADAAAAAAALAAQAAQADAAAAAAALAAcAAQADAAAAAAALAAgAAQADAAAAAAALAAkAAQADAAAAAAALAAoAAQADAAAAAAAMAAcAAQADAAAAAAAMAAYAAQADAAAAAAAMAAUAAQADAAAAAAAMAAQAAQADAAAAAAAMAAMAAQADAAAAAAAMAAgAAQADAAAAAAAMAAkAAQADAAAAAAAMAAoAAQADAAAAAAANAAUAAQADAAAAAAANAAQAAQADAAAAAAANAAMAAQADAAAAAAANAAYAAQADAAAAAAANAAcAAQACAAAAAAANAAgAAQADAAAAAAANAAkAAQADAAAAAAANAAoAAQADAAAAAAAOAAYAAQADAAAAAAAOAAUAAQADAAAAAAAOAAQAAQAAAAAAAAAOAAMAAQAAAAAAAAAOAAcAAQADAAAAAAAOAAgAAQADAAAAAAAOAAkAAQADAAAAAAAOAAoAAQAAAAAAAAAPAAQAAQADAAAAAAAPAAMAAQADAAAAAAAPAAUAAQADAAAAAAAPAAYAAQADAAAAAAAPAAcAAQADAAAAAAAPAAgAAQADAAAAAAAPAAkAAQADAAAAAAAPAAoAAQADAAAAAAAQAAUAAQADAAAAAAAQAAQAAQADAAAAAAAQAAMAAQADAAAAAAAQAAYAAQAAAAAAAAAQAAcAAQAAAAAAAAAQAAgAAQADAAAAAAAQAAkAAQACAAAAAAAQAAoAAQADAAAAAAARAAQAAQADAAAAAAARAAMAAQADAAAAAAARAAUAAQAAAAAAAAARAAYAAQADAAAAAAARAAcAAQADAAAAAAARAAgAAQADAAAAAAARAAkAAQADAAAAAAASAAMAAQACAAAAAAASAAQAAQADAAAAAAASAAUAAQADAAAAAAASAAYAAQADAAAAAAASAAcAAQAAAAAAAAASAAoAAQADAAAAAAATAAQAAQADAAAAAAATAAMAAQAAAAAAAAA=")
+tile_set = ExtResource("2_4e1fi")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2062789758 node_paths=PackedStringArray("playerController")]
+position = Vector2(-5, 307)
+script = ExtResource("3_0bf4c")
+playerController = NodePath("PlayerController")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1425908626]
+position = Vector2(-5, -4)
 scale = Vector2(0.5, 0.5)
-script = ExtResource("2_pr8e5")
+sprite_frames = SubResource("SpriteFrames_hiumr")
+animation = &"idle"
 
-[node name="Sprite2D" type="Sprite2D" parent="BasicChar_1" unique_id=1648892448]
-texture = ExtResource("3_ljdgr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=551696259]
+shape = SubResource("CapsuleShape2D_wdelh")
 
-[node name="Test_CharacterController" type="Node" parent="BasicChar_1" unique_id=139227972 node_paths=PackedStringArray("character")]
-script = ExtResource("2_pr8e5")
-character = NodePath("..")
-metadata/_custom_type_script = "uid://cxd33dic5t02c"
+[node name="PlayerController" type="Node" parent="CharacterBody2D" unique_id=902214552]
+script = ExtResource("4_0bf4c")
+metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
-[node name="BasicChar_2" type="Node2D" parent="." unique_id=610978381]
-position = Vector2(483, 224)
+[node name="CharacterBody2D2" type="CharacterBody2D" parent="." unique_id=1069783844 node_paths=PackedStringArray("playerController")]
+position = Vector2(-5, 307)
+script = ExtResource("3_0bf4c")
+playerController = NodePath("PlayerController")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="CharacterBody2D2" unique_id=616087477]
+position = Vector2(-5, -4)
 scale = Vector2(0.5, 0.5)
-script = ExtResource("2_pr8e5")
+sprite_frames = SubResource("SpriteFrames_hiumr")
+animation = &"idle"
 
-[node name="Sprite2D" type="Sprite2D" parent="BasicChar_2" unique_id=238802689]
-texture = ExtResource("4_4e1fi")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D2" unique_id=1396103507]
+shape = SubResource("CapsuleShape2D_wdelh")
 
-[node name="Test_CharacterController" type="Node" parent="BasicChar_2" unique_id=526106231 node_paths=PackedStringArray("character")]
-script = ExtResource("2_pr8e5")
-character = NodePath("..")
-metadata/_custom_type_script = "uid://cxd33dic5t02c"
+[node name="PlayerController" type="Node" parent="CharacterBody2D2" unique_id=1761806068]
+script = ExtResource("4_0bf4c")
+metadata/_custom_type_script = "uid://df07bv2xnkhl7"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1349508280]
+position = Vector2(160, 237)
+scale = Vector2(2.717554, 1)
+enabled = false
+drag_horizontal_enabled = true

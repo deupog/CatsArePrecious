@@ -4,6 +4,8 @@ class_name PlayerController
 
 var joyStickL:=Vector2(0.0,0.0)
 var joyStickR:=Vector2(0.0,0.0)
+var button1Pressed:bool=false
+var button2Pressed:bool=false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -12,19 +14,29 @@ func _ready() -> void:
 
 
 func receiveInput(event:InputEvent):
-	if (event is InputEventJoypadMotion):
-		match event.axis:
-			JoyAxis.JOY_AXIS_LEFT_X:
-				joyStickL.x=event.axis_value;
-			JoyAxis.JOY_AXIS_LEFT_Y:
-				joyStickL.y=event.axis_value;
-			JoyAxis.JOY_AXIS_RIGHT_X:
-				joyStickR.x=event.axis_value;
-			JoyAxis.JOY_AXIS_RIGHT_Y:
-				joyStickR.y=event.axis_value;
 	
-	if(event is InputEventKey):
-		joyStickL.x=(event.get_action_strength("mv_right",true)-event.get_action_strength("mv_left",true))
+	
+	if event.is_action_pressed("ui_accept",false,true):
+		button1Pressed=true
+	elif event.is_action_released("ui_accept",true):
+		button1Pressed=false
+		
+		
+	if event.is_action_pressed("ui_cancel",false,true):
+		button2Pressed=true
+		print("Button 2\n")
+	elif event.is_action_released("ui_cancel",true):
+		button2Pressed=false
+	
+	
+	
+	if(event.is_action_pressed("ui_right",true,true)):
+		joyStickL.x=1.0
+	if(event.is_action_pressed("ui_left",true,true)):
+		joyStickL.x=-1.0
+	if(event.is_action_released("ui_right",true) or event.is_action_released("ui_left",true)):
+		joyStickL.x=0.0
+	
 	
 	
 	joyStickL=joyStickL.normalized()
@@ -36,5 +48,6 @@ func on_device_disconnect()->void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _physics_process(delta: float) -> void:
+	if(button1Pressed):button1Pressed=false;
+	if(button2Pressed):button2Pressed=false;

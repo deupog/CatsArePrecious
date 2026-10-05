@@ -3,6 +3,9 @@ extends CharacterBody2D
 @export var max_speed: float = 80.0
 @export var jump_velocity: float = -400.0
 
+
+@export var  playerController:PlayerController
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite
 
 var just_played_jump_start_anim: bool = false
@@ -20,11 +23,11 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# 2. Handle Jump (discrete impulse on floor)
-	if Input.is_action_just_pressed("ui_up") and is_on_floor():
+	if playerController.button1Pressed and is_on_floor():
 		velocity.y = jump_velocity
 
 	# 3. Handle Horizontal Movement
-	var direction = Input.get_axis("ui_left", "ui_right")
+	var direction = playerController.joyStickL.x
 	if direction != 0.0:
 		velocity.x = direction * max_speed
 	else:
