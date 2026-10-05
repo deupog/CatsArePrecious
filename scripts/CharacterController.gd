@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
-@export var max_speed: float = 80.0
+@export var max_speed: float = 120.0
 @export var jump_velocity: float = -400.0
+@export var use_double_jump: bool = true
 
 
 @export var  playerController:PlayerController
@@ -10,6 +11,7 @@ extends CharacterBody2D
 
 var just_played_jump_start_anim: bool = false
 var just_played_jump_anim: bool = false
+var double_jump: bool = false
 
 func _ready() -> void:
 	pass
@@ -23,8 +25,15 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# 2. Handle Jump (discrete impulse on floor)
-	if playerController.button1Pressed and is_on_floor():
+	if Input.is_action_just_pressed("ui_up") and (is_on_floor() or (use_double_jump and not double_jump)):
 		velocity.y = jump_velocity
+		if not is_on_floor():
+			double_jump = true
+			
+	if Input.is_action_just_pressed("ui_down") and is_on_floor():
+		set_collision_mask_value(1, false)
+		await get_tree().create_timer(0.1).timeout
+		set_collision_mask_value(1, true)
 
 	# 3. Handle Horizontal Movement
 	var direction = playerController.joyStickL.x
@@ -48,6 +57,7 @@ func _physics_process(delta: float) -> void:
 		just_played_jump_anim = false
 		just_played_jump_start_anim = false
 	elif animated_sprite.animation != "jump_end" or not animated_sprite.is_playing():
+		double_jump = false
 		if velocity.x != 0:
 			animated_sprite.play("walk")
 		else:
