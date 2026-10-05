@@ -30,6 +30,7 @@ func _physics_process(delta: float) -> void:
 	
 	# 1. Apply gravity when airborne
 	velocity += (-get_gravity() * delta) if reverse_gravity else get_gravity() * delta
+	up_direction = Vector2(0.0, 1.0) if reverse_gravity else Vector2(0.0, -1.0)
 
 	# 2. Handle Jump (discrete impulse on floor)
 	if playerController.button1Pressed and (is_on_floor() or (use_double_jump and not double_jump)):
