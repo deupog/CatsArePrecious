@@ -25,12 +25,12 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# 2. Handle Jump (discrete impulse on floor)
-	if Input.is_action_just_pressed("ui_up") and (is_on_floor() or (use_double_jump and not double_jump)):
+	if playerController.button1Pressed and (is_on_floor() or (use_double_jump and not double_jump)):
 		velocity.y = jump_velocity
 		if not is_on_floor():
 			double_jump = true
 			
-	if Input.is_action_just_pressed("ui_down") and is_on_floor():
+	if playerController.button2Pressed and is_on_floor():
 		set_collision_mask_value(1, false)
 		await get_tree().create_timer(0.1).timeout
 		set_collision_mask_value(1, true)

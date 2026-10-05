@@ -8,6 +8,7 @@ var button1Pressed:bool=false
 var button2Pressed:bool=false
 
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -18,15 +19,11 @@ func receiveInput(event:InputEvent):
 	
 	if event.is_action_pressed("ui_accept",false,true):
 		button1Pressed=true
-	elif event.is_action_released("ui_accept",true):
-		button1Pressed=false
 		
 		
-	if event.is_action_pressed("ui_cancel",false,true):
+	if event.is_action_pressed("ui_down",false,true)&&event.get_action_strength("ui_down",true)==1.0:
 		button2Pressed=true
-		print("Button 2\n")
-	elif event.is_action_released("ui_cancel",true):
-		button2Pressed=false
+		
 	
 	
 	
