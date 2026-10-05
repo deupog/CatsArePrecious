@@ -2,11 +2,13 @@ extends CharacterBody2D
 
 @export var max_speed: float = 80.0
 @export var jump_velocity: float = -400.0
+@export var use_double_jump: bool = true
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite
 
 var just_played_jump_start_anim: bool = false
 var just_played_jump_anim: bool = false
+var double_jump: bool = false
 
 func _ready() -> void:
 	pass
@@ -20,8 +22,10 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# 2. Handle Jump (discrete impulse on floor)
-	if Input.is_action_just_pressed("ui_up") and is_on_floor():
+	if Input.is_action_just_pressed("ui_up") and (is_on_floor() or (use_double_jump and not double_jump)):
 		velocity.y = jump_velocity
+		if not is_on_floor():
+			double_jump = true
 
 	# 3. Handle Horizontal Movement
 	var direction = Input.get_axis("ui_left", "ui_right")
@@ -45,6 +49,7 @@ func _physics_process(delta: float) -> void:
 		just_played_jump_anim = false
 		just_played_jump_start_anim = false
 	elif animated_sprite.animation != "jump_end" or not animated_sprite.is_playing():
+		double_jump = false
 		if velocity.x != 0:
 			animated_sprite.play("walk")
 		else:

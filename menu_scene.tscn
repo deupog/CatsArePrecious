@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cokgdmuhp8hg3" path="res://sprites/red_cat.png" id="5_y4h4p"]
 [ext_resource type="Texture2D" uid="uid://dn6ttpcixx6pe" path="res://sprites/yellow_cat.png" id="6_hew1e"]
 [ext_resource type="Script" uid="uid://1c4wggmxpurp" path="res://scripts/CharacterController.gd" id="6_ibaye"]
+[ext_resource type="Script" uid="uid://bbbcf375523rg" path="res://scripts/MultiPointCamera.gd" id="8_y4h4p"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qk853"]
 font_size = 24
@@ -200,19 +201,21 @@ text = "CATS ARE PRECIOUS"
 label_settings = SubResource("LabelSettings_qk853")
 uppercase = true
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1260936630]
+[node name="YellowCat" type="CharacterBody2D" parent="." unique_id=1260936630]
 position = Vector2(24, 308)
 script = ExtResource("6_ibaye")
 
-[node name="AnimatedSprite" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1896722158]
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="YellowCat" unique_id=1896722158]
 position = Vector2(-5, -4)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_qk853")
 animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=535424880]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YellowCat" unique_id=535424880]
 shape = SubResource("CapsuleShape2D_qk853")
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1631746971]
+[node name="MultiTargetCamera2D" type="Camera2D" parent="." unique_id=1972746041 node_paths=PackedStringArray("targets")]
 enabled = false
-drag_horizontal_enabled = true
+script = ExtResource("8_y4h4p")
+targets = [NodePath("../YellowCat"), NodePath("../RedCat"), NodePath("../GreenCat"), NodePath("../BlueCat")]
+metadata/_custom_type_script = "uid://bbbcf375523rg"
