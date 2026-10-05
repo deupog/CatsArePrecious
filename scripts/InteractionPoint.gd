@@ -13,11 +13,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if target_group_filter.is_empty() or body.is_in_group(target_group_filter):
 		# Calls 'on_trigger_activated' on every node in the specified group
 		get_tree().call_group(listener_group, "on_trigger_entered", body, self)
-	if body.is_in_group(target_group_filter):
+	if body.is_in_group(target_group_filter) and "on_enter_broadcast_zone" in body:
 		body.on_enter_broadcast_zone(self)
 
 func _on_body_exited(body: Node2D) -> void:
-	if body.is_in_group(target_group_filter):
+	if body.is_in_group(target_group_filter) and "on_exit_broadcast_zone" in body:
 		body.on_exit_broadcast_zone(self)
 
 func broadcast_interaction(body: Node2D):

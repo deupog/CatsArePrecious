@@ -49,7 +49,7 @@ func on_device_disconnect()->void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if(button1Pressed):button1Pressed=false; 
 	if(button2Pressed):button2Pressed=false;
 	if(button3Pressed):button3Pressed=false;
