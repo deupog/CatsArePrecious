@@ -4,8 +4,9 @@ class_name PlayerController
 
 var joyStickL:=Vector2(0.0,0.0)
 var joyStickR:=Vector2(0.0,0.0)
-var button1Pressed:bool=false
-var button2Pressed:bool=false
+var button1Pressed:bool=false #jump button
+var button2Pressed:bool=false #phase floor down
+var button3Pressed:bool=false #interaction
 
 
 
@@ -23,6 +24,9 @@ func receiveInput(event:InputEvent):
 		
 	if event.is_action_pressed("ui_down",false,true)&&event.get_action_strength("ui_down",true)==1.0:
 		button2Pressed=true
+		
+	if event.is_action_pressed("ui_cancel",false,true):
+		button3Pressed=true
 		
 	
 	
@@ -46,5 +50,6 @@ func on_device_disconnect()->void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if(button1Pressed):button1Pressed=false;
+	if(button1Pressed):button1Pressed=false; 
 	if(button2Pressed):button2Pressed=false;
+	if(button3Pressed):button3Pressed=false;
