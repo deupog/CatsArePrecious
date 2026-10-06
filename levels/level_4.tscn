@@ -177,7 +177,7 @@ script = ExtResource("12_vru0x")
 a_targets = [NodePath("../../Node2D/YellowGate"), NodePath("../../Node2D/YellowGate2"), NodePath("../../Node2D/YellowGate3"), NodePath("../../Node2D/YellowGate4"), NodePath("../../Node2D/YellowGate5")]
 
 [node name="YellowCat" type="CharacterBody2D" parent="." unique_id=1882066342 node_paths=PackedStringArray("playerController") groups=["Hastur", "player", "zone_listener_1"]]
-position = Vector2(24, 16)
+position = Vector2(65, 52)
 script = ExtResource("2_0fd8o")
 character_action = 2
 playerController = NodePath("PlayerController_1")
@@ -196,7 +196,7 @@ script = ExtResource("4_sc6c1")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
 [node name="BlueCat" type="CharacterBody2D" parent="." unique_id=1918175398 node_paths=PackedStringArray("playerController") groups=["ShubNiggurath", "player", "zone_listener_1"]]
-position = Vector2(72, 56)
+position = Vector2(117, 52)
 script = ExtResource("2_0fd8o")
 playerController = NodePath("PlayerController_2")
 
@@ -214,7 +214,7 @@ script = ExtResource("4_sc6c1")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
 [node name="RedCat" type="CharacterBody2D" parent="." unique_id=1153577562 node_paths=PackedStringArray("playerController") groups=["MiGo", "player", "zone_listener_1"]]
-position = Vector2(176, 48)
+position = Vector2(175, 52)
 script = ExtResource("2_0fd8o")
 character_action = 1
 playerController = NodePath("PlayerController_3")
@@ -233,7 +233,7 @@ script = ExtResource("4_sc6c1")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
 [node name="GreenCat" type="CharacterBody2D" parent="." unique_id=16111308 node_paths=PackedStringArray("playerController") groups=["Cthulhu", "player", "zone_listener_1"]]
-position = Vector2(2498, -907)
+position = Vector2(238, 52)
 script = ExtResource("2_0fd8o")
 character_action = 3
 playerController = NodePath("PlayerController_4")
@@ -650,7 +650,7 @@ flip_v = true
 script = ExtResource("15_5oqfd")
 
 [node name="Green Platform" type="Area2D" parent="." unique_id=858414204 groups=["zone_listener_green_1"]]
-position = Vector2(1026, -1)
+position = Vector2(1024, -1)
 script = ExtResource("10_8hlpj")
 listener_group = "zone_listener_green_1"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
@@ -695,6 +695,30 @@ position = Vector2(-8, -326)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Green Platform2/AnimatedSprite2D" unique_id=1272350282]
 tile_map_data = PackedByteArray("AAD+/wEAAQADAAMAAAD//wEAAQADAAMAAAAAAAEAAQADAAMAAAABAAEAAQADAAMAAAACAAEAAQADAAMAAAADAAEAAQADAAMAAAAEAAEAAQADAAMAAAAFAAEAAQADAAMAAAAGAAEAAQADAAMAAAAHAAEAAQADAAMAAAAIAAEAAQADAAMAAAAJAAEAAQADAAMAAAAKAAEAAQADAAMAAAA=")
+tile_set = ExtResource("1_fwt2v")
+
+[node name="Green Platform3" type="Area2D" parent="." unique_id=1486957641 groups=["zone_listener_green_3"]]
+position = Vector2(2114, -1280)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_green_3"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Green Platform3" unique_id=1311226290]
+position = Vector2(0.5, 12.5)
+shape = SubResource("RectangleShape2D_g1ha7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Green Platform3" unique_id=600186670 groups=["zone_listener_green_3"]]
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"gg_plat"
+script = ExtResource("17_dp2yl")
+
+[node name="PointA" type="Node2D" parent="Green Platform3/AnimatedSprite2D" unique_id=1862052368]
+
+[node name="PointB" type="Node2D" parent="Green Platform3/AnimatedSprite2D" unique_id=1971007797]
+position = Vector2(-8, -622)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Green Platform3/AnimatedSprite2D" unique_id=701860268]
+tile_map_data = PackedByteArray("AAD+/wEAAQADAAMAAAD//wEAAQADAAMAAAAAAAEAAQADAAMAAAABAAEAAQADAAMAAAACAAEAAQADAAMAAAADAAEAAQADAAMAAAAEAAEAAQADAAMAAAAFAAEAAQADAAMAAAAGAAEAAQADAAMAAAA=")
 tile_set = ExtResource("1_fwt2v")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1107850010]
