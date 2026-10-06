@@ -203,7 +203,7 @@ script = ExtResource("4_sc6c1")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
 [node name="RedCat" type="CharacterBody2D" parent="." unique_id=1153577562 node_paths=PackedStringArray("playerController") groups=["MiGo", "player", "zone_listener_1"]]
-position = Vector2(176, 48)
+position = Vector2(2392, -1608)
 script = ExtResource("2_0fd8o")
 character_action = 1
 playerController = NodePath("PlayerController_3")
@@ -245,120 +245,283 @@ script = ExtResource("8_dmnu2")
 targets = [NodePath("../YellowCat"), NodePath("../BlueCat"), NodePath("../RedCat"), NodePath("../GreenCat")]
 metadata/_custom_type_script = "uid://bbbcf375523rg"
 
-[node name="Node2D" type="Node2D" parent="." unique_id=290033033]
+[node name="RedDoor2" type="Node2D" parent="." unique_id=1119768249]
 
-[node name="Red Block" type="Area2D" parent="Node2D" unique_id=1177652484]
+[node name="Red Block" type="Area2D" parent="RedDoor2" unique_id=837477966]
+position = Vector2(2448, -1584)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_red_2"
+target_group_filter = "MiGo"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor2/Red Block" unique_id=1878850522]
+shape = SubResource("RectangleShape2D_vru0x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor2/Red Block" unique_id=291100199 groups=["zone_listener_red_2"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"rr_blck"
+script = ExtResource("13_qhnv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor2/Red Block/AnimatedSprite2D" unique_id=1575196946]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor2/Red Block/AnimatedSprite2D/StaticBody2D" unique_id=1597598046]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_8mt0c")
+
+[node name="Red Block2" type="Area2D" parent="RedDoor2" unique_id=411621307]
+position = Vector2(2448, -1616)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_red_2"
+target_group_filter = "MiGo"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor2/Red Block2" unique_id=1598282327]
+shape = SubResource("RectangleShape2D_vru0x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor2/Red Block2" unique_id=429246242 groups=["zone_listener_red_2"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"rr_blck"
+script = ExtResource("13_qhnv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor2/Red Block2/AnimatedSprite2D" unique_id=417838841]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor2/Red Block2/AnimatedSprite2D/StaticBody2D" unique_id=762696036]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_8mt0c")
+
+[node name="Red Block3" type="Area2D" parent="RedDoor2" unique_id=1842691126]
+position = Vector2(2448, -1648)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_red_2"
+target_group_filter = "MiGo"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor2/Red Block3" unique_id=313159850]
+shape = SubResource("RectangleShape2D_vru0x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor2/Red Block3" unique_id=338305068 groups=["zone_listener_red_2"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"rr_blck"
+script = ExtResource("13_qhnv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor2/Red Block3/AnimatedSprite2D" unique_id=930104278]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor2/Red Block3/AnimatedSprite2D/StaticBody2D" unique_id=568760915]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_8mt0c")
+
+[node name="Red Block4" type="Area2D" parent="RedDoor2" unique_id=1740285689]
+position = Vector2(2448, -1680)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_red_2"
+target_group_filter = "MiGo"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor2/Red Block4" unique_id=1793618178]
+shape = SubResource("RectangleShape2D_vru0x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor2/Red Block4" unique_id=599972730 groups=["zone_listener_red_2"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"rr_blck"
+script = ExtResource("13_qhnv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor2/Red Block4/AnimatedSprite2D" unique_id=1862021362]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor2/Red Block4/AnimatedSprite2D/StaticBody2D" unique_id=1606452061]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_8mt0c")
+
+[node name="Red Block5" type="Area2D" parent="RedDoor2" unique_id=1413074970]
+position = Vector2(2448, -1712)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_red_2"
+target_group_filter = "MiGo"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor2/Red Block5" unique_id=820042988]
+shape = SubResource("RectangleShape2D_vru0x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor2/Red Block5" unique_id=913187467 groups=["zone_listener_red_2"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"rr_blck"
+script = ExtResource("13_qhnv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor2/Red Block5/AnimatedSprite2D" unique_id=1942231045]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor2/Red Block5/AnimatedSprite2D/StaticBody2D" unique_id=1761859168]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_8mt0c")
+
+[node name="Red Block6" type="Area2D" parent="RedDoor2" unique_id=2030690453]
+position = Vector2(2448, -1744)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_red_2"
+target_group_filter = "MiGo"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor2/Red Block6" unique_id=484961463]
+shape = SubResource("RectangleShape2D_vru0x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor2/Red Block6" unique_id=1719218633 groups=["zone_listener_red_2"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"rr_blck"
+script = ExtResource("13_qhnv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor2/Red Block6/AnimatedSprite2D" unique_id=1803623458]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor2/Red Block6/AnimatedSprite2D/StaticBody2D" unique_id=351401627]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_8mt0c")
+
+[node name="Red Block7" type="Area2D" parent="RedDoor2" unique_id=989505841]
+position = Vector2(2448, -1776)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_red_2"
+target_group_filter = "MiGo"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor2/Red Block7" unique_id=272483074]
+shape = SubResource("RectangleShape2D_vru0x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor2/Red Block7" unique_id=1104192464 groups=["zone_listener_red_2"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"rr_blck"
+script = ExtResource("13_qhnv2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor2/Red Block7/AnimatedSprite2D" unique_id=405611497]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor2/Red Block7/AnimatedSprite2D/StaticBody2D" unique_id=1417312669]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_8mt0c")
+
+[node name="RedDoor" type="Node2D" parent="." unique_id=290033033]
+
+[node name="Red Block" type="Area2D" parent="RedDoor" unique_id=1177652484]
 position = Vector2(1904, 176)
 script = ExtResource("10_8hlpj")
 listener_group = "zone_listener_red_1"
 target_group_filter = "MiGo"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Red Block" unique_id=1688924929]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor/Red Block" unique_id=1688924929]
 shape = SubResource("RectangleShape2D_vru0x")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Red Block" unique_id=928417377 groups=["zone_listener_red_1"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor/Red Block" unique_id=928417377 groups=["zone_listener_red_1"]]
 position = Vector2(1.9073486e-06, -1.9073486e-06)
 scale = Vector2(0.50000006, 0.50000006)
 sprite_frames = ExtResource("11_qhnv2")
 animation = &"rr_blck"
 script = ExtResource("13_qhnv2")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/Red Block/AnimatedSprite2D" unique_id=740290559]
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor/Red Block/AnimatedSprite2D" unique_id=740290559]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/Red Block/AnimatedSprite2D/StaticBody2D" unique_id=616138516]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor/Red Block/AnimatedSprite2D/StaticBody2D" unique_id=616138516]
 scale = Vector2(1.9999998, 1.9999998)
 shape = SubResource("RectangleShape2D_8mt0c")
 
-[node name="Red Block2" type="Area2D" parent="Node2D" unique_id=909053221]
+[node name="Red Block2" type="Area2D" parent="RedDoor" unique_id=909053221]
 position = Vector2(1904, 144)
 script = ExtResource("10_8hlpj")
 listener_group = "zone_listener_red_1"
 target_group_filter = "MiGo"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Red Block2" unique_id=206133700]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor/Red Block2" unique_id=206133700]
 shape = SubResource("RectangleShape2D_vru0x")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Red Block2" unique_id=951129143 groups=["zone_listener_red_1"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor/Red Block2" unique_id=951129143 groups=["zone_listener_red_1"]]
 position = Vector2(1.9073486e-06, -1.9073486e-06)
 scale = Vector2(0.50000006, 0.50000006)
 sprite_frames = ExtResource("11_qhnv2")
 animation = &"rr_blck"
 script = ExtResource("13_qhnv2")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/Red Block2/AnimatedSprite2D" unique_id=2063423351]
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor/Red Block2/AnimatedSprite2D" unique_id=2063423351]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/Red Block2/AnimatedSprite2D/StaticBody2D" unique_id=194046832]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor/Red Block2/AnimatedSprite2D/StaticBody2D" unique_id=194046832]
 scale = Vector2(1.9999998, 1.9999998)
 shape = SubResource("RectangleShape2D_8mt0c")
 
-[node name="Red Block3" type="Area2D" parent="Node2D" unique_id=735100675]
+[node name="Red Block3" type="Area2D" parent="RedDoor" unique_id=735100675]
 position = Vector2(1904, 112)
 script = ExtResource("10_8hlpj")
 listener_group = "zone_listener_red_1"
 target_group_filter = "MiGo"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Red Block3" unique_id=1504617466]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor/Red Block3" unique_id=1504617466]
 shape = SubResource("RectangleShape2D_vru0x")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Red Block3" unique_id=1740809805 groups=["zone_listener_red_1"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor/Red Block3" unique_id=1740809805 groups=["zone_listener_red_1"]]
 position = Vector2(1.9073486e-06, -1.9073486e-06)
 scale = Vector2(0.50000006, 0.50000006)
 sprite_frames = ExtResource("11_qhnv2")
 animation = &"rr_blck"
 script = ExtResource("13_qhnv2")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/Red Block3/AnimatedSprite2D" unique_id=1670077656]
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor/Red Block3/AnimatedSprite2D" unique_id=1670077656]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/Red Block3/AnimatedSprite2D/StaticBody2D" unique_id=1755467824]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor/Red Block3/AnimatedSprite2D/StaticBody2D" unique_id=1755467824]
 scale = Vector2(1.9999998, 1.9999998)
 shape = SubResource("RectangleShape2D_8mt0c")
 
-[node name="Red Block4" type="Area2D" parent="Node2D" unique_id=232560747]
+[node name="Red Block4" type="Area2D" parent="RedDoor" unique_id=232560747]
 position = Vector2(1904, 80)
 script = ExtResource("10_8hlpj")
 listener_group = "zone_listener_red_1"
 target_group_filter = "MiGo"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Red Block4" unique_id=793620331]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor/Red Block4" unique_id=793620331]
 shape = SubResource("RectangleShape2D_vru0x")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Red Block4" unique_id=1062377022 groups=["zone_listener_red_1"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor/Red Block4" unique_id=1062377022 groups=["zone_listener_red_1"]]
 position = Vector2(1.9073486e-06, -1.9073486e-06)
 scale = Vector2(0.50000006, 0.50000006)
 sprite_frames = ExtResource("11_qhnv2")
 animation = &"rr_blck"
 script = ExtResource("13_qhnv2")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/Red Block4/AnimatedSprite2D" unique_id=127847720]
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor/Red Block4/AnimatedSprite2D" unique_id=127847720]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/Red Block4/AnimatedSprite2D/StaticBody2D" unique_id=499306002]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor/Red Block4/AnimatedSprite2D/StaticBody2D" unique_id=499306002]
 scale = Vector2(1.9999998, 1.9999998)
 shape = SubResource("RectangleShape2D_8mt0c")
 
-[node name="Red Block5" type="Area2D" parent="Node2D" unique_id=413300980]
+[node name="Red Block5" type="Area2D" parent="RedDoor" unique_id=413300980]
 position = Vector2(1904, 48)
 script = ExtResource("10_8hlpj")
 listener_group = "zone_listener_red_1"
 target_group_filter = "MiGo"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Red Block5" unique_id=1898912325]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RedDoor/Red Block5" unique_id=1898912325]
 shape = SubResource("RectangleShape2D_vru0x")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Red Block5" unique_id=303241088 groups=["zone_listener_red_1"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RedDoor/Red Block5" unique_id=303241088 groups=["zone_listener_red_1"]]
 position = Vector2(1.9073486e-06, -1.9073486e-06)
 scale = Vector2(0.50000006, 0.50000006)
 sprite_frames = ExtResource("11_qhnv2")
 animation = &"rr_blck"
 script = ExtResource("13_qhnv2")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/Red Block5/AnimatedSprite2D" unique_id=811194561]
+[node name="StaticBody2D" type="StaticBody2D" parent="RedDoor/Red Block5/AnimatedSprite2D" unique_id=811194561]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node2D/Red Block5/AnimatedSprite2D/StaticBody2D" unique_id=1027234320]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RedDoor/Red Block5/AnimatedSprite2D/StaticBody2D" unique_id=1027234320]
 scale = Vector2(1.9999998, 1.9999998)
 shape = SubResource("RectangleShape2D_8mt0c")
 
