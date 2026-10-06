@@ -101,5 +101,5 @@ metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
 [node name="MultiTargetCamera2D" type="Camera2D" parent="." unique_id=2011248111 node_paths=PackedStringArray("targets")]
 script = ExtResource("6_3sk1a")
-targets = [NodePath("../YellowCat"), null, null, null]
+targets = [NodePath("../YellowCat"), NodePath("../RedCat"), NodePath("../GreenCat"), NodePath("../BlueCat")]
 metadata/_custom_type_script = "uid://bbbcf375523rg"
