@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cw1xdgdu4ftrv" path="res://sprites/blue_cat.png" id="3_gnsb0"]
 [ext_resource type="Texture2D" uid="uid://c43wa52hgceis" path="res://sprites/green_cat.png" id="4_ibaye"]
 [ext_resource type="Texture2D" uid="uid://cokgdmuhp8hg3" path="res://sprites/red_cat.png" id="5_y4h4p"]
+[ext_resource type="Script" uid="uid://d1qhc76ms2vxg" path="res://ab_switch.gd" id="6_en4t2"]
 [ext_resource type="Texture2D" uid="uid://dn6ttpcixx6pe" path="res://sprites/yellow_cat.png" id="6_hew1e"]
 [ext_resource type="Script" uid="uid://1c4wggmxpurp" path="res://scripts/CharacterController.gd" id="6_ibaye"]
 [ext_resource type="Script" uid="uid://bbbcf375523rg" path="res://scripts/MultiPointCamera.gd" id="8_y4h4p"]
@@ -14,6 +15,9 @@
 [ext_resource type="Script" uid="uid://ui1xrnsrgvff" path="res://scripts/InteractionPoint.gd" id="12_vc13i"]
 [ext_resource type="SpriteFrames" uid="uid://b7w5gsgcju550" path="res://sprites/sprite_frames/interactables.tres" id="13_dbs2q"]
 [ext_resource type="Script" uid="uid://cuc7c2227uolq" path="res://scripts/gravity_panel.gd" id="14_en4t2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qk853"]
+size = Vector2(32, 32)
 
 [sub_resource type="LabelSettings" id="LabelSettings_qk853"]
 font_size = 24
@@ -123,9 +127,6 @@ animations = [{
 radius = 5.0
 height = 24.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qk853"]
-size = Vector2(32, 32)
-
 [node name="MenuScene" type="Control" unique_id=684228806]
 layout_mode = 3
 anchors_preset = 15
@@ -186,6 +187,22 @@ offset_top = -1.5258789e-05
 offset_right = 0.3199768
 offset_bottom = -0.16000366
 text = "OPTIONS"
+
+[node name="BroadcastZone2D2" type="Area2D" parent="." unique_id=1192374117]
+position = Vector2(80, 304)
+script = ExtResource("12_vc13i")
+listener_group = "zone_listener_2"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BroadcastZone2D2" unique_id=1012595558]
+shape = SubResource("RectangleShape2D_qk853")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BroadcastZone2D2" unique_id=1832462860 groups=["zone_listener_2"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("13_dbs2q")
+animation = &"yy_off"
+script = ExtResource("6_en4t2")
 
 [node name="BlueCat" type="Sprite2D" parent="." unique_id=731083958]
 position = Vector2(152, 176)
@@ -255,6 +272,7 @@ metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 [node name="YellowCat3" type="CharacterBody2D" parent="." unique_id=33944479 node_paths=PackedStringArray("playerController") groups=["player", "zone_listener_1"]]
 position = Vector2(152, 180)
 script = ExtResource("6_ibaye")
+character_action = 2
 playerController = NodePath("PlayerController_3")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="YellowCat3" unique_id=157847590]
