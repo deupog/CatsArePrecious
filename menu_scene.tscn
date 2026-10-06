@@ -306,16 +306,16 @@ region_rect = Rect2(64, 48, 128, 128)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Box" unique_id=1675026112]
 shape = SubResource("RectangleShape2D_qk853")
 
-[node name="BroadcastZone2D" type="Area2D" parent="." unique_id=1900926325]
+[node name="GravityPanel" type="Area2D" parent="." unique_id=1900926325]
 position = Vector2(48, 176)
 script = ExtResource("12_vc13i")
 listener_group = "zone_listener_1"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BroadcastZone2D" unique_id=508730763]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityPanel" unique_id=508730763]
 shape = SubResource("RectangleShape2D_qk853")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BroadcastZone2D" unique_id=1125189142 groups=["zone_listener_1"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GravityPanel" unique_id=1125189142 groups=["zone_listener_1"]]
 position = Vector2(1.9073486e-06, -1.9073486e-06)
 scale = Vector2(0.50000006, 0.50000006)
 sprite_frames = ExtResource("13_dbs2q")

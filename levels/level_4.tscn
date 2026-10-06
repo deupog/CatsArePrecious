@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://d1qhc76ms2vxg" path="res://ab_switch.gd" id="12_vru0x"]
 [ext_resource type="Script" uid="uid://ofue81b2belh" path="res://red_block.gd" id="13_qhnv2"]
 [ext_resource type="Texture2D" uid="uid://p3ohda3c4gj1" path="res://sprites/Illustration18.png" id="14_vru0x"]
+[ext_resource type="Script" uid="uid://cuc7c2227uolq" path="res://scripts/gravity_panel.gd" id="15_5oqfd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5oqfd"]
 size = Vector2(32, 32)
@@ -132,6 +133,9 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dp2yl"]
 size = Vector2(32, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7qdg"]
+size = Vector2(32, 32)
+
 [node name="Level" type="Node2D" unique_id=371566232]
 
 [node name="LocalMPController" type="Node" parent="." unique_id=1701903434 node_paths=PackedStringArray("playerControllers")]
@@ -203,7 +207,7 @@ script = ExtResource("4_sc6c1")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
 [node name="RedCat" type="CharacterBody2D" parent="." unique_id=1153577562 node_paths=PackedStringArray("playerController") groups=["MiGo", "player", "zone_listener_1"]]
-position = Vector2(2392, -1608)
+position = Vector2(176, 48)
 script = ExtResource("2_0fd8o")
 character_action = 1
 playerController = NodePath("PlayerController_3")
@@ -537,3 +541,103 @@ region_rect = Rect2(64, 48, 128, 128)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Box" unique_id=1527215414]
 shape = SubResource("RectangleShape2D_dp2yl")
+
+[node name="GravityPanel" type="Area2D" parent="." unique_id=644528662]
+position = Vector2(624, -432)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityPanel" unique_id=1083921757]
+shape = SubResource("RectangleShape2D_a7qdg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GravityPanel" unique_id=622105963 groups=["zone_listener_1"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"bb_up"
+script = ExtResource("15_5oqfd")
+
+[node name="GravityPanel2" type="Area2D" parent="." unique_id=1482786589]
+position = Vector2(624, -720)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityPanel2" unique_id=446356595]
+shape = SubResource("RectangleShape2D_a7qdg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GravityPanel2" unique_id=1086746831 groups=["zone_listener_1"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"bb_up"
+flip_v = true
+script = ExtResource("15_5oqfd")
+
+[node name="GravityPanel3" type="Area2D" parent="." unique_id=906801870]
+position = Vector2(2352, -1168)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityPanel3" unique_id=1078519497]
+shape = SubResource("RectangleShape2D_a7qdg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GravityPanel3" unique_id=894020506 groups=["zone_listener_1"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"bb_up"
+flip_v = true
+script = ExtResource("15_5oqfd")
+
+[node name="GravityPanel4" type="Area2D" parent="." unique_id=518304790]
+position = Vector2(2544, -1584)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityPanel4" unique_id=1173765533]
+shape = SubResource("RectangleShape2D_a7qdg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GravityPanel4" unique_id=2018556860 groups=["zone_listener_1"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"bb_up"
+script = ExtResource("15_5oqfd")
+
+[node name="GravityPanel5" type="Area2D" parent="." unique_id=1239937514]
+position = Vector2(2544, -1776)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityPanel5" unique_id=645125224]
+shape = SubResource("RectangleShape2D_a7qdg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GravityPanel5" unique_id=1871788599 groups=["zone_listener_1"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"bb_up"
+flip_v = true
+script = ExtResource("15_5oqfd")
+
+[node name="GravityPanel6" type="Area2D" parent="." unique_id=390706220]
+position = Vector2(2640, -2000)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityPanel6" unique_id=1749504140]
+shape = SubResource("RectangleShape2D_a7qdg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GravityPanel6" unique_id=406529454 groups=["zone_listener_1"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"bb_up"
+flip_v = true
+script = ExtResource("15_5oqfd")
