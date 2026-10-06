@@ -8,7 +8,7 @@ var destination:Vector2
 
 func on_trigger_broadcasted(body: Node2D, _zone: BroadcastZone2D) -> void:
 	if body is CharacterController:
-		if body.character_action == CharacterController.CharacterAction.ActivateMovingPlatform and not isMoving:
+		if body.character_action == CharacterController.CharacterAction.ActivateMovingPlatform:
 			isMoving=true;
 			if(global_position.distance_to(pointA)<=global_position.distance_to(pointB)):
 				destination=pointB;
