@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name CharacterController
 
 @export var max_speed: float = 120.0
 @export var jump_velocity: float = -400.0
@@ -6,6 +7,14 @@ extends CharacterBody2D
 @export var push_force: float = 40.0
 @export var reverse_gravity: bool = false
 
+enum CharacterAction {
+	ReverseGravity,
+	BreakBlock,
+	ABSwitchPlatform,
+	ActivateMovingPlatform,
+}
+
+@export var character_action: CharacterAction
 
 @export var  playerController: PlayerController
 
@@ -17,6 +26,12 @@ var just_played_jump_start_anim: bool = false
 var just_played_jump_anim: bool = false
 var double_jump: bool = false
 
+func on_trigger_broadcasted(body: Node2D, _zone: BroadcastZone2D) -> void:
+	print("I SAW, I CAME, I CONQUERED")
+	if body is CharacterController:
+		if body.character_action == CharacterAction.ReverseGravity:
+			reverse_gravity = !reverse_gravity
+
 func _ready() -> void:
 	pass
 
@@ -26,7 +41,9 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	
 	if((inside_zones.find_key(true)!=null)and playerController.button3Pressed):
-		reverse_gravity=!reverse_gravity
+		for k in inside_zones.keys():
+			if inside_zones[k]:
+				k.broadcast_interaction(self)
 	
 	
 	# 1. Apply gravity when airborne
