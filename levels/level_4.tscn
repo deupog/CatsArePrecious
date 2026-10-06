@@ -159,18 +159,18 @@ tile_set = ExtResource("1_fwt2v")
 position = Vector2(2416, 48)
 script = ExtResource("10_8hlpj")
 listener_group = "zone_listener_yellow"
-target_group_filter = "Hastur"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="YellowTrigger" unique_id=1932154916]
 shape = SubResource("RectangleShape2D_5oqfd")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="YellowTrigger" unique_id=61406459 groups=["zone_listener_2"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="YellowTrigger" unique_id=61406459 node_paths=PackedStringArray("a_targets") groups=["zone_listener_yellow"]]
 position = Vector2(1.9073486e-06, -1.9073486e-06)
 scale = Vector2(0.50000006, 0.50000006)
 sprite_frames = ExtResource("11_qhnv2")
 animation = &"yy_off"
 script = ExtResource("12_vru0x")
+a_targets = [NodePath("../../Node2D/YellowGate"), NodePath("../../Node2D/YellowGate2"), NodePath("../../Node2D/YellowGate3"), NodePath("../../Node2D/YellowGate4"), NodePath("../../Node2D/YellowGate5")]
 
 [node name="YellowCat" type="CharacterBody2D" parent="." unique_id=1882066342 node_paths=PackedStringArray("playerController") groups=["Hastur", "player", "zone_listener_1"]]
 position = Vector2(24, 16)
@@ -212,7 +212,7 @@ metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 [node name="RedCat" type="CharacterBody2D" parent="." unique_id=1153577562 node_paths=PackedStringArray("playerController") groups=["MiGo", "player", "zone_listener_1"]]
 position = Vector2(176, 48)
 script = ExtResource("2_0fd8o")
-character_action = 1
+character_action = 2
 playerController = NodePath("PlayerController_3")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="RedCat" unique_id=66821494]
@@ -644,3 +644,70 @@ sprite_frames = ExtResource("11_qhnv2")
 animation = &"bb_up"
 flip_v = true
 script = ExtResource("15_5oqfd")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1107850010]
+
+[node name="YellowGate" type="AnimatedSprite2D" parent="Node2D" unique_id=1132969251 groups=["zone_listener_yellow"]]
+position = Vector2(1520, -432)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"yy_on"
+metadata/collider = NodePath("StaticBody2D/CollisionShape2D")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/YellowGate" unique_id=804705024]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/YellowGate/StaticBody2D" unique_id=578192796]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_5oqfd")
+
+[node name="YellowGate2" type="AnimatedSprite2D" parent="Node2D" unique_id=1431517821 groups=["zone_listener_yellow"]]
+position = Vector2(1520, -464)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"yy_on"
+metadata/collider = NodePath("StaticBody2D/CollisionShape2D")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/YellowGate2" unique_id=1219582018]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/YellowGate2/StaticBody2D" unique_id=88196984]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_5oqfd")
+
+[node name="YellowGate3" type="AnimatedSprite2D" parent="Node2D" unique_id=555925573 groups=["zone_listener_yellow"]]
+position = Vector2(1520, -496)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"yy_on"
+metadata/collider = NodePath("StaticBody2D/CollisionShape2D")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/YellowGate3" unique_id=596189037]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/YellowGate3/StaticBody2D" unique_id=139381685]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_5oqfd")
+
+[node name="YellowGate4" type="AnimatedSprite2D" parent="Node2D" unique_id=43709800 groups=["zone_listener_yellow"]]
+position = Vector2(1520, -528)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"yy_on"
+metadata/collider = NodePath("StaticBody2D/CollisionShape2D")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/YellowGate4" unique_id=1598520527]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/YellowGate4/StaticBody2D" unique_id=216785960]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_5oqfd")
+
+[node name="YellowGate5" type="AnimatedSprite2D" parent="Node2D" unique_id=868126700 groups=["zone_listener_yellow"]]
+position = Vector2(1520, -560)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"yy_on"
+metadata/collider = NodePath("StaticBody2D/CollisionShape2D")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/YellowGate5" unique_id=1685276054]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/YellowGate5/StaticBody2D" unique_id=1723763919]
+scale = Vector2(1.9999998, 1.9999998)
+shape = SubResource("RectangleShape2D_5oqfd")

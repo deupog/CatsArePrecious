@@ -46,7 +46,6 @@ func _physics_process(delta: float) -> void:
 			if inside_zones[k]:
 				k.broadcast_interaction(self)
 	
-	
 	# 1. Apply gravity when airborne
 	velocity += (-get_gravity() * delta) if reverse_gravity else get_gravity() * delta
 	up_direction = Vector2(0.0, 1.0) if reverse_gravity else Vector2(0.0, -1.0)
@@ -107,15 +106,6 @@ func _physics_process(delta: float) -> void:
 			
 			# Apply impulse at the point of contact
 			collider.apply_impulse(push_direction * push_force, collision.get_position() - collider.global_position)
-	
-
-func isInsideLabledZone(label:String,zones:Dictionary[BroadcastZone2D,bool]):
-	var result:=false
-	for n in zones:
-		if(n.label=="Blue" and inside_zones[n]):
-			result=true;
-	return result;
-
 
 func on_enter_broadcast_zone(zone: BroadcastZone2D):
 	inside_zones[zone] = true
