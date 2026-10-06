@@ -21,13 +21,16 @@ func receiveInput(event:InputEvent):
 	
 	if event.is_action_pressed("ui_accept",false,true):
 		button1Pressed=true
+		return
 		
 		
-	if event.is_action_pressed("ui_down",false,true)&&event.get_action_strength("ui_down",true)==1.0:
+	if event.is_action_pressed("ui_down",true,true)&&event.get_action_strength("ui_down",true)==1.0:
 		button2Pressed=true
+		return
 		
-	if event.is_action_pressed("ui_cancel",false,true):
+	if event.is_action_pressed("ui_cancel",true,true):
 		button3Pressed=true
+		return
 		
 	
 	
@@ -36,7 +39,7 @@ func receiveInput(event:InputEvent):
 		joyStickL.x=1.0
 	if(event.is_action_pressed("ui_left",false,true)):
 		joyStickL.x=-1.0
-	if(event.is_action_released("ui_right",true) or event.is_action_released("ui_left",true)):
+	if(event.is_action_released("ui_right",true) or event.is_action_released("ui_left",true) and joyStickL.x!=0.0):
 		joyStickL.x=0.0
 	
 	
