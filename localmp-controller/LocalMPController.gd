@@ -10,7 +10,8 @@ class_name LocalMPController
 
 
 func _enter_tree() -> void:
-	Input.joy_connection_changed.connect(on_device_disconnect);
+	pass
+	#Input.joy_connection_changed.connect(on_device_disconnect);
 	
 
 
