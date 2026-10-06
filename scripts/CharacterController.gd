@@ -31,6 +31,7 @@ func on_trigger_broadcasted(body: Node2D, _zone: BroadcastZone2D) -> void:
 	if body is CharacterController:
 		if body.character_action == CharacterAction.ReverseGravity:
 			reverse_gravity = !reverse_gravity
+			animated_sprite.flip_v = reverse_gravity
 
 func _ready() -> void:
 	pass
