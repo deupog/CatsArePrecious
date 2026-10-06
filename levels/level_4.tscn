@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://ofue81b2belh" path="res://red_block.gd" id="13_qhnv2"]
 [ext_resource type="Texture2D" uid="uid://p3ohda3c4gj1" path="res://sprites/Illustration18.png" id="14_vru0x"]
 [ext_resource type="Script" uid="uid://cuc7c2227uolq" path="res://scripts/gravity_panel.gd" id="15_5oqfd"]
+[ext_resource type="Script" uid="uid://der14hhfg0ct7" path="res://green_platform.gd" id="17_dp2yl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5oqfd"]
 size = Vector2(32, 32)
@@ -137,12 +138,15 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a7qdg"]
 size = Vector2(32, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1ha7"]
+size = Vector2(63, 39)
+
 [node name="Level" type="Node2D" unique_id=371566232]
 
 [node name="LocalMPController" type="Node" parent="." unique_id=1701903434 node_paths=PackedStringArray("playerControllers")]
 script = ExtResource("1_sc6c1")
 playerControllers = [NodePath("../YellowCat/PlayerController_1"), NodePath("../BlueCat/PlayerController_2"), NodePath("../RedCat/PlayerController_3"), NodePath("../GreenCat/PlayerController_4")]
-playerDevices = Array[int]([0, 1, 16, -1])
+playerDevices = Array[int]([0, 1, 16, 2])
 metadata/_custom_type_script = "uid://veqbfavvvdkd"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1875663592]
@@ -229,7 +233,7 @@ script = ExtResource("4_sc6c1")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
 [node name="GreenCat" type="CharacterBody2D" parent="." unique_id=16111308 node_paths=PackedStringArray("playerController") groups=["Cthulhu", "player", "zone_listener_1"]]
-position = Vector2(120, 32)
+position = Vector2(2498, -907)
 script = ExtResource("2_0fd8o")
 character_action = 3
 playerController = NodePath("PlayerController_4")
@@ -644,6 +648,54 @@ sprite_frames = ExtResource("11_qhnv2")
 animation = &"bb_up"
 flip_v = true
 script = ExtResource("15_5oqfd")
+
+[node name="Green Platform" type="Area2D" parent="." unique_id=858414204 groups=["zone_listener_green_1"]]
+position = Vector2(1026, -1)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_green_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Green Platform" unique_id=2071726681]
+position = Vector2(0.5, 12.5)
+shape = SubResource("RectangleShape2D_g1ha7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Green Platform" unique_id=1995575694 groups=["zone_listener_green_1"]]
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"gg_plat"
+script = ExtResource("17_dp2yl")
+
+[node name="PointA" type="Node2D" parent="Green Platform/AnimatedSprite2D" unique_id=1810101214]
+
+[node name="PointB" type="Node2D" parent="Green Platform/AnimatedSprite2D" unique_id=455182594]
+position = Vector2(-8, -467)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Green Platform/AnimatedSprite2D" unique_id=966649879]
+tile_map_data = PackedByteArray("AAD+/wEAAQADAAMAAAD//wEAAQADAAMAAAAAAAEAAQADAAMAAAABAAEAAQADAAMAAAACAAEAAQADAAMAAAADAAEAAQADAAMAAAAEAAEAAQADAAMAAAAFAAEAAQADAAMAAAAGAAEAAQADAAMAAAAHAAEAAQADAAMAAAAIAAEAAQADAAMAAAAJAAEAAQADAAMAAAAKAAEAAQADAAMAAAA=")
+tile_set = ExtResource("1_fwt2v")
+
+[node name="Green Platform2" type="Area2D" parent="." unique_id=1571724084 groups=["zone_listener_green_2"]]
+position = Vector2(2467, -927)
+script = ExtResource("10_8hlpj")
+listener_group = "zone_listener_green_2"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Green Platform2" unique_id=426573397]
+position = Vector2(0.5, 12.5)
+shape = SubResource("RectangleShape2D_g1ha7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Green Platform2" unique_id=767012698 groups=["zone_listener_green_2"]]
+sprite_frames = ExtResource("11_qhnv2")
+animation = &"gg_plat"
+script = ExtResource("17_dp2yl")
+
+[node name="PointA" type="Node2D" parent="Green Platform2/AnimatedSprite2D" unique_id=1454185565]
+
+[node name="PointB" type="Node2D" parent="Green Platform2/AnimatedSprite2D" unique_id=984709036]
+position = Vector2(-8, -326)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Green Platform2/AnimatedSprite2D" unique_id=1272350282]
+tile_map_data = PackedByteArray("AAD+/wEAAQADAAMAAAD//wEAAQADAAMAAAAAAAEAAQADAAMAAAABAAEAAQADAAMAAAACAAEAAQADAAMAAAADAAEAAQADAAMAAAAEAAEAAQADAAMAAAAFAAEAAQADAAMAAAAGAAEAAQADAAMAAAAHAAEAAQADAAMAAAAIAAEAAQADAAMAAAAJAAEAAQADAAMAAAAKAAEAAQADAAMAAAA=")
+tile_set = ExtResource("1_fwt2v")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1107850010]
 
