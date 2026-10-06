@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var push_force: float = 40.0
 @export var reverse_gravity: bool = false
 
+
 @export var  playerController: PlayerController
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite
@@ -88,6 +89,14 @@ func _physics_process(delta: float) -> void:
 			# Apply impulse at the point of contact
 			collider.apply_impulse(push_direction * push_force, collision.get_position() - collider.global_position)
 	
+
+func isInsideLabledZone(label:String,zones:Dictionary[BroadcastZone2D,bool]):
+	var result:=false
+	for n in zones:
+		if(n.label=="Blue" and inside_zones[n]):
+			result=true;
+	return result;
+
 
 func on_enter_broadcast_zone(zone: BroadcastZone2D):
 	inside_zones[zone] = true

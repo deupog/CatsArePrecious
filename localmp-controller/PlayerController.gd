@@ -7,6 +7,7 @@ var joyStickR:=Vector2(0.0,0.0)
 var button1Pressed:bool=false #jump button
 var button2Pressed:bool=false #phase floor down
 var button3Pressed:bool=false #interaction
+@export var parentController:LocalMPController=null
 
 
 

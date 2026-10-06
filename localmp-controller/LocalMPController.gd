@@ -6,6 +6,7 @@ class_name LocalMPController
 @export var playerDevices:Array[int]=[-1,-1,-1,-1];
 @export var assignedPlayer:int=-1
 @export var assignmentMode:bool=false
+@export var globalReverseGravity:bool = false
 
 
 func _enter_tree() -> void:

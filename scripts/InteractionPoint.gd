@@ -4,6 +4,7 @@ class_name BroadcastZone2D
 ## Name of the group containing nodes that should receive the call
 @export var listener_group: String = "zone_listener_"
 @export var target_group_filter: String = "player"
+@export var label: String = "Yellow"
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
