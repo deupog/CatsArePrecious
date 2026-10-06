@@ -14,7 +14,7 @@ func on_trigger_broadcasted(body: Node2D, _zone: BroadcastZone2D) -> void:
 		_update_state()
 
 func _update_state() -> void:
-	play("yy_on" if is_b_side else "yy_off")
+	play("yy_s_on" if is_b_side else "yy_s_off")
 
 	_set_targets_state(a_targets, not is_b_side)
 	_set_targets_state(b_targets, is_b_side)

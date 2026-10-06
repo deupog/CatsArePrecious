@@ -4,17 +4,32 @@
 [ext_resource type="Script" uid="uid://veqbfavvvdkd" path="res://localmp-controller/LocalMPController.gd" id="2_hew1e"]
 [ext_resource type="TileSet" uid="uid://bbai4i2lr0bx3" path="res://tileset.tres" id="2_hko7e"]
 [ext_resource type="Texture2D" uid="uid://cw1xdgdu4ftrv" path="res://sprites/blue_cat.png" id="3_gnsb0"]
+[ext_resource type="Script" uid="uid://1cnjodm5xpby" path="res://play_button.gd" id="4_en4t2"]
 [ext_resource type="Texture2D" uid="uid://c43wa52hgceis" path="res://sprites/green_cat.png" id="4_ibaye"]
+[ext_resource type="Script" uid="uid://frkk3xf5qdcy" path="res://exit_button.gd" id="4_oi0rk"]
 [ext_resource type="Texture2D" uid="uid://cokgdmuhp8hg3" path="res://sprites/red_cat.png" id="5_y4h4p"]
 [ext_resource type="Script" uid="uid://d1qhc76ms2vxg" path="res://ab_switch.gd" id="6_en4t2"]
 [ext_resource type="Texture2D" uid="uid://dn6ttpcixx6pe" path="res://sprites/yellow_cat.png" id="6_hew1e"]
-[ext_resource type="Script" uid="uid://1c4wggmxpurp" path="res://scripts/CharacterController.gd" id="6_ibaye"]
 [ext_resource type="Script" uid="uid://bbbcf375523rg" path="res://scripts/MultiPointCamera.gd" id="8_y4h4p"]
 [ext_resource type="Script" uid="uid://df07bv2xnkhl7" path="res://localmp-controller/PlayerController.gd" id="9_iel11"]
 [ext_resource type="Script" uid="uid://ui1xrnsrgvff" path="res://scripts/InteractionPoint.gd" id="12_vc13i"]
 [ext_resource type="SpriteFrames" uid="uid://b7w5gsgcju550" path="res://sprites/sprite_frames/interactables.tres" id="13_dbs2q"]
 [ext_resource type="Script" uid="uid://cuc7c2227uolq" path="res://scripts/gravity_panel.gd" id="14_en4t2"]
 [ext_resource type="Texture2D" uid="uid://p3ohda3c4gj1" path="res://sprites/Illustration18.png" id="14_oi0rk"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_oi0rk"]
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_dbs2q"]
+events = [SubResource("InputEventKey_oi0rk")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_rfdcr"]
+device = -1
+keycode = 49
+unicode = 49
+
+[sub_resource type="Shortcut" id="Shortcut_oi0rk"]
+events = [SubResource("InputEventKey_rfdcr")]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qk853"]
 size = Vector2(32, 32)
@@ -138,7 +153,7 @@ theme = ExtResource("1_vbts7")
 
 [node name="LocalMPController" type="Node" parent="." unique_id=1928408258 node_paths=PackedStringArray("playerControllers")]
 script = ExtResource("2_hew1e")
-playerControllers = [NodePath("../YellowCat/PlayerController_1"), NodePath("../YellowCat2/PlayerController_2"), NodePath("../YellowCat3/PlayerController_3"), null]
+playerControllers = [NodePath("../YellowCat/PlayerController_1"), NodePath(""), NodePath(""), null]
 playerDevices = Array[int]([0, 1, 16, -1])
 metadata/_custom_type_script = "uid://veqbfavvvdkd"
 
@@ -160,8 +175,10 @@ anchor_bottom = 0.95600003
 offset_left = -1.5258789e-05
 offset_right = 0.3199768
 offset_bottom = -0.16000366
+shortcut = SubResource("Shortcut_dbs2q")
 text = "EXIT
 "
+script = ExtResource("4_oi0rk")
 
 [node name="PlayButton" type="Button" parent="." unique_id=894188655]
 layout_mode = 1
@@ -173,7 +190,9 @@ anchor_bottom = 0.55600005
 offset_left = -1.5258789e-05
 offset_right = 0.3199768
 offset_bottom = -0.16001892
+shortcut = SubResource("Shortcut_oi0rk")
 text = "PLAY"
+script = ExtResource("4_en4t2")
 
 [node name="OptionsButton" type="Button" parent="." unique_id=1174836457]
 layout_mode = 1
@@ -186,9 +205,11 @@ offset_left = -1.5258789e-05
 offset_top = -1.5258789e-05
 offset_right = 0.3199768
 offset_bottom = -0.16000366
+disabled = true
 text = "OPTIONS"
 
 [node name="BroadcastZone2D2" type="Area2D" parent="." unique_id=1192374117]
+visible = false
 position = Vector2(80, 304)
 script = ExtResource("12_vc13i")
 listener_group = "zone_listener_2"
@@ -233,10 +254,8 @@ text = "CATS ARE PRECIOUS"
 label_settings = SubResource("LabelSettings_qk853")
 uppercase = true
 
-[node name="YellowCat" type="CharacterBody2D" parent="." unique_id=1260936630 node_paths=PackedStringArray("playerController") groups=["player", "zone_listener_1"]]
+[node name="YellowCat" type="CharacterBody2D" parent="." unique_id=1260936630 groups=["player", "zone_listener_1"]]
 position = Vector2(24, 308)
-script = ExtResource("6_ibaye")
-playerController = NodePath("PlayerController_1")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="YellowCat" unique_id=1896722158]
 position = Vector2(-5, -4)
@@ -251,49 +270,14 @@ shape = SubResource("CapsuleShape2D_qk853")
 script = ExtResource("9_iel11")
 metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 
-[node name="YellowCat2" type="CharacterBody2D" parent="." unique_id=1583272315 node_paths=PackedStringArray("playerController") groups=["player", "zone_listener_1"]]
-position = Vector2(54, 180)
-script = ExtResource("6_ibaye")
-playerController = NodePath("PlayerController_2")
-
-[node name="AnimatedSprite" type="AnimatedSprite2D" parent="YellowCat2" unique_id=852528310]
-position = Vector2(-5, -4)
-scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_qk853")
-animation = &"idle"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="YellowCat2" unique_id=1184578016]
-shape = SubResource("CapsuleShape2D_qk853")
-
-[node name="PlayerController_2" type="Node" parent="YellowCat2" unique_id=1544101200]
-script = ExtResource("9_iel11")
-metadata/_custom_type_script = "uid://df07bv2xnkhl7"
-
-[node name="YellowCat3" type="CharacterBody2D" parent="." unique_id=33944479 node_paths=PackedStringArray("playerController") groups=["player", "zone_listener_1"]]
-position = Vector2(152, 180)
-script = ExtResource("6_ibaye")
-character_action = 2
-playerController = NodePath("PlayerController_3")
-
-[node name="AnimatedSprite" type="AnimatedSprite2D" parent="YellowCat3" unique_id=157847590]
-position = Vector2(-5, -4)
-scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_qk853")
-animation = &"idle"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="YellowCat3" unique_id=502006191]
-shape = SubResource("CapsuleShape2D_qk853")
-
-[node name="PlayerController_3" type="Node" parent="YellowCat3" unique_id=1451065532]
-script = ExtResource("9_iel11")
-metadata/_custom_type_script = "uid://df07bv2xnkhl7"
-
 [node name="MultiTargetCamera2D" type="Camera2D" parent="." unique_id=1972746041 node_paths=PackedStringArray("targets")]
+enabled = false
 script = ExtResource("8_y4h4p")
-targets = [NodePath("../YellowCat"), NodePath("../YellowCat2"), NodePath("../YellowCat3"), NodePath("../BlueCat")]
+targets = [NodePath("../YellowCat"), NodePath(""), NodePath(""), NodePath("../BlueCat")]
 metadata/_custom_type_script = "uid://bbbcf375523rg"
 
 [node name="Box" type="RigidBody2D" parent="." unique_id=2050532336]
+visible = false
 position = Vector2(128, 128)
 mass = 2.0
 
@@ -307,6 +291,7 @@ region_rect = Rect2(64, 48, 128, 128)
 shape = SubResource("RectangleShape2D_qk853")
 
 [node name="GravityPanel" type="Area2D" parent="." unique_id=1900926325]
+visible = false
 position = Vector2(48, 176)
 script = ExtResource("12_vc13i")
 listener_group = "zone_listener_1"
@@ -321,3 +306,6 @@ scale = Vector2(0.50000006, 0.50000006)
 sprite_frames = ExtResource("13_dbs2q")
 animation = &"bb_up"
 script = ExtResource("14_en4t2")
+
+[connection signal="pressed" from="ExitButton" to="ExitButton" method="_on_pressed"]
+[connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
