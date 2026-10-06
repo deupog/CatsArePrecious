@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://df07bv2xnkhl7" path="res://localmp-controller/PlayerController.gd" id="9_iel11"]
 [ext_resource type="Texture2D" uid="uid://ch8kisk1ayvo4" path="res://icon.svg" id="11_lx628"]
 [ext_resource type="Script" uid="uid://ui1xrnsrgvff" path="res://scripts/InteractionPoint.gd" id="12_vc13i"]
+[ext_resource type="SpriteFrames" uid="uid://b7w5gsgcju550" path="res://sprites/sprite_frames/interactables.tres" id="13_dbs2q"]
+[ext_resource type="Script" uid="uid://cuc7c2227uolq" path="res://scripts/gravity_panel.gd" id="14_en4t2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qk853"]
 font_size = 24
@@ -285,16 +287,17 @@ texture = ExtResource("11_lx628")
 shape = SubResource("RectangleShape2D_qk853")
 
 [node name="BroadcastZone2D" type="Area2D" parent="." unique_id=1900926325]
-position = Vector2(40, 184)
+position = Vector2(48, 176)
 script = ExtResource("12_vc13i")
 listener_group = "zone_listener_1"
 metadata/_custom_type_script = "uid://ui1xrnsrgvff"
 
-[node name="Sprite2D" type="Sprite2D" parent="BroadcastZone2D" unique_id=322648420]
-modulate = Color(1, 0.49411765, 0, 1)
-self_modulate = Color(0.9870903, 0.4546796, 0.7005993, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("11_lx628")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BroadcastZone2D" unique_id=508730763]
 shape = SubResource("RectangleShape2D_qk853")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BroadcastZone2D" unique_id=1125189142 groups=["zone_listener_1"]]
+position = Vector2(1.9073486e-06, -1.9073486e-06)
+scale = Vector2(0.50000006, 0.50000006)
+sprite_frames = ExtResource("13_dbs2q")
+animation = &"bb_up"
+script = ExtResource("14_en4t2")
