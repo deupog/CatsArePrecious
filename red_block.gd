@@ -1,0 +1,8 @@
+extends AnimatedSprite2D
+
+
+func on_trigger_broadcasted(body: Node2D, _zone: BroadcastZone2D) -> void:
+	if body is CharacterController:
+		if body.character_action == CharacterController.CharacterAction.BreakBlock:
+			(self.get_parent().get_child(0) as CollisionShape2D).disabled=true;
+			self.visible=false
