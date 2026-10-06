@@ -11,10 +11,10 @@
 [ext_resource type="Script" uid="uid://1c4wggmxpurp" path="res://scripts/CharacterController.gd" id="6_ibaye"]
 [ext_resource type="Script" uid="uid://bbbcf375523rg" path="res://scripts/MultiPointCamera.gd" id="8_y4h4p"]
 [ext_resource type="Script" uid="uid://df07bv2xnkhl7" path="res://localmp-controller/PlayerController.gd" id="9_iel11"]
+[ext_resource type="Texture2D" uid="uid://ch8kisk1ayvo4" path="res://icon.svg" id="11_lx628"]
 [ext_resource type="Script" uid="uid://ui1xrnsrgvff" path="res://scripts/InteractionPoint.gd" id="12_vc13i"]
 [ext_resource type="SpriteFrames" uid="uid://b7w5gsgcju550" path="res://sprites/sprite_frames/interactables.tres" id="13_dbs2q"]
 [ext_resource type="Script" uid="uid://cuc7c2227uolq" path="res://scripts/gravity_panel.gd" id="14_en4t2"]
-[ext_resource type="Texture2D" uid="uid://p3ohda3c4gj1" path="res://sprites/Illustration18.png" id="14_oi0rk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qk853"]
 size = Vector2(32, 32)
@@ -293,17 +293,15 @@ script = ExtResource("8_y4h4p")
 targets = [NodePath("../YellowCat"), NodePath("../YellowCat2"), NodePath("../YellowCat3"), NodePath("../BlueCat")]
 metadata/_custom_type_script = "uid://bbbcf375523rg"
 
-[node name="Box" type="RigidBody2D" parent="." unique_id=2050532336]
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2050532336]
 position = Vector2(128, 128)
 mass = 2.0
 
-[node name="Sprite2D" type="Sprite2D" parent="Box" unique_id=502032853]
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=502032853]
 scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_oi0rk")
-region_enabled = true
-region_rect = Rect2(64, 48, 128, 128)
+texture = ExtResource("11_lx628")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Box" unique_id=1675026112]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1675026112]
 shape = SubResource("RectangleShape2D_qk853")
 
 [node name="BroadcastZone2D" type="Area2D" parent="." unique_id=1900926325]
