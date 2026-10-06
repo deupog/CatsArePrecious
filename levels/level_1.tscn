@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://ui1xrnsrgvff" path="res://scripts/InteractionPoint.gd" id="10_aerfg"]
 [ext_resource type="SpriteFrames" uid="uid://b7w5gsgcju550" path="res://sprites/sprite_frames/interactables.tres" id="11_nmsli"]
 [ext_resource type="Script" uid="uid://ofue81b2belh" path="res://red_block.gd" id="12_betor"]
+[ext_resource type="Script" uid="uid://der14hhfg0ct7" path="res://green_platform.gd" id="13_nmsli"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ot28"]
 radius = 5.0
@@ -22,6 +23,12 @@ size = Vector2(34, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oonm8"]
 size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5fedq"]
+size = Vector2(94, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_47n4t"]
+size = Vector2(95, 20)
 
 [node name="Level1" type="Node2D" unique_id=1930154252]
 
@@ -56,7 +63,7 @@ metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 [node name="RedCat" type="CharacterBody2D" parent="." unique_id=1912230577 node_paths=PackedStringArray("playerController") groups=["player", "zone_listener_red_1"]]
 position = Vector2(-115, 308)
 script = ExtResource("3_btoec")
-character_action = 1
+character_action = 3
 playerController = NodePath("PlayerController_2")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="RedCat" unique_id=794373529]
@@ -201,3 +208,30 @@ shape = SubResource("RectangleShape2D_oonm8")
 script = ExtResource("6_3sk1a")
 targets = [NodePath("../YellowCat"), NodePath("../RedCat"), NodePath("../GreenCat"), NodePath("../BlueCat")]
 metadata/_custom_type_script = "uid://bbbcf375523rg"
+
+[node name="Green Platform" type="Area2D" parent="." unique_id=1675558170 groups=["zone_listener_green_1"]]
+position = Vector2(269, 160)
+script = ExtResource("10_aerfg")
+listener_group = "zone_listener_green_1"
+metadata/_custom_type_script = "uid://ui1xrnsrgvff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Green Platform" unique_id=756113957]
+position = Vector2(2, 12.5)
+shape = SubResource("RectangleShape2D_5fedq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Green Platform" unique_id=1772667003 groups=["zone_listener_green_1"]]
+sprite_frames = ExtResource("11_nmsli")
+animation = &"gg_plat"
+script = ExtResource("13_nmsli")
+
+[node name="PointA" type="Node2D" parent="Green Platform/AnimatedSprite2D" unique_id=2056688692]
+position = Vector2(2, 12)
+
+[node name="PointB" type="Node2D" parent="Green Platform/AnimatedSprite2D" unique_id=697248567]
+position = Vector2(0, -341)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Green Platform/AnimatedSprite2D" unique_id=1038943529]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Green Platform/AnimatedSprite2D/StaticBody2D" unique_id=1740222013]
+position = Vector2(2, 42)
+shape = SubResource("RectangleShape2D_47n4t")
