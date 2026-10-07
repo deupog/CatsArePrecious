@@ -39,6 +39,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if(event.keycode==KEY_1):
 			assignmentMode=true;
 			return
+		if(event.keycode==KEY_9):
+			get_tree().change_scene_to_file("res://menu_scene.tscn")
 	
 	
 		
