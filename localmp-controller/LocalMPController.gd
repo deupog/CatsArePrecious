@@ -59,8 +59,6 @@ func on_device_disconnect(device:int,connected:bool) ->void:
 	var deviceIndex:=playerDevices.find(device);
 	if(device!=-1 and connected==false && deviceIndex!=-1):
 		playerControllers[deviceIndex].on_device_disconnect();
-		playerDevices[deviceIndex]=-1;
-		print("Device of player %d disconnected"%deviceIndex);
 	
 
 

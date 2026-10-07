@@ -52,7 +52,8 @@ func _physics_process(delta: float) -> void:
 
 	# 2. Handle Jump (discrete impulse on floor)
 	if playerController.button1Pressed and (is_on_floor() or (use_double_jump and not double_jump)):
-		velocity.y = jump_velocity
+		velocity.y = (jump_velocity*-up_direction).y
+		playerController.button1Pressed=false
 		if not is_on_floor():
 			double_jump = true
 			

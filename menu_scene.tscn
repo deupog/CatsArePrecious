@@ -153,7 +153,7 @@ theme = ExtResource("1_vbts7")
 
 [node name="LocalMPController" type="Node" parent="." unique_id=1928408258 node_paths=PackedStringArray("playerControllers")]
 script = ExtResource("2_hew1e")
-playerControllers = [NodePath("../YellowCat/PlayerController_1"), NodePath(""), NodePath(""), null]
+playerControllers = [NodePath("../YellowCat/PlayerController_1"), null, null, null]
 playerDevices = Array[int]([0, 1, 16, -1])
 metadata/_custom_type_script = "uid://veqbfavvvdkd"
 
@@ -273,7 +273,7 @@ metadata/_custom_type_script = "uid://df07bv2xnkhl7"
 [node name="MultiTargetCamera2D" type="Camera2D" parent="." unique_id=1972746041 node_paths=PackedStringArray("targets")]
 enabled = false
 script = ExtResource("8_y4h4p")
-targets = [NodePath("../YellowCat"), NodePath(""), NodePath(""), NodePath("../BlueCat")]
+targets = [NodePath("../YellowCat"), null, null, NodePath("../BlueCat")]
 metadata/_custom_type_script = "uid://bbbcf375523rg"
 
 [node name="Box" type="RigidBody2D" parent="." unique_id=2050532336]

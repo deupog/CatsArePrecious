@@ -9,38 +9,47 @@ var button2Pressed:bool=false #phase floor down
 var button3Pressed:bool=false #interaction
 @export var parentController:LocalMPController=null
 
+var rightHeld: bool = false
+var leftHeld: bool = false
+
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	process_physics_priority=100;
 	pass # Replace with function body.
 
 
 func receiveInput(event:InputEvent):
 	
 	
-	if event.is_action_pressed("ui_accept",false,true):
-		button1Pressed=true
+	if event.is_action("ui_accept",true):
+		if event.is_action_pressed("ui_accept", false, true):
+			button1Pressed = true
 		return
 		
 		
-	if event.is_action_pressed("ui_down",true,true)&&event.get_action_strength("ui_down",true)==1.0:
-		button2Pressed=true
+	if event.is_action("ui_down",true):
+		if(event.is_action_pressed("ui_down",true,true)&&event.get_action_strength("ui_down",true)==1.0):
+			button2Pressed=true;
 		return
 		
-	if event.is_action_pressed("ui_cancel",true,true):
-		button3Pressed=true
+	if event.is_action("ui_cancel",true):
+		button3Pressed=event.is_action_pressed("ui_cancel",true,true)
 		return
 		
 	
 	
 	
-	if(event.is_action_pressed("ui_right",false,true)):
-		joyStickL.x=1.0
-	if(event.is_action_pressed("ui_left",false,true)):
-		joyStickL.x=-1.0
-	if(event.is_action_released("ui_right",true) or event.is_action_released("ui_left",true) and joyStickL.x!=0.0):
-		joyStickL.x=0.0
+	if event.is_action("ui_right"):
+		rightHeld = event.is_action_pressed("ui_right", true, true)
+		
+
+	if event.is_action("ui_left"):
+		leftHeld = event.is_action_pressed("ui_left", true, true)
+		
+
+	joyStickL.x = float(rightHeld) - float(leftHeld)
 	
 	
 	
@@ -50,10 +59,12 @@ func receiveInput(event:InputEvent):
 func on_device_disconnect()->void:
 	joyStickL=Vector2.ZERO
 	joyStickR=Vector2.ZERO
+	rightHeld = false
+	leftHeld = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-	if(button1Pressed):button1Pressed=false; 
-	if(button2Pressed):button2Pressed=false;
-	if(button3Pressed):button3Pressed=false;
+	button1Pressed=false; 
+	button2Pressed=false;
+	button3Pressed=false;
